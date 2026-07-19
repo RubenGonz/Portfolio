@@ -62,7 +62,6 @@
     "tailwindcss": "^4",
     "ts-node": "^10.9.2",
     "tsx": "^4.23.0",
-    "typescript": "^5",
-    "ui-ux-pro-max-cli": "^2.11.0"
+    "typescript": "^5"
   }
 }
