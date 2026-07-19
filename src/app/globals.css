@@ -14,45 +14,53 @@
   --color-subtle: var(--subtle);    /* tertiary text              */
   --color-faint: var(--faint);      /* faint labels / separators  */
   --color-line: var(--line);        /* borders & ghost overlays   */
-  --color-brand: var(--brand);      /* accent — links / marca     */
+  --color-brand: var(--brand);      /* accent — acid lime         */
   --color-brand-sec: var(--brand-sec);
   --color-on-accent: var(--on-accent); /* text on accent buttons  */
   --color-success: var(--success);  /* status: completed / live   */
   --color-danger: var(--danger);    /* error text                 */
 
-  --font-inputmono: InputMono, monospace;
-  --font-n27: N27, monospace;
+  /* next/font injects --font-sg / --font-jbm on <body> */
+  --font-display: var(--font-sg), "Space Grotesk", sans-serif;
+  --font-mono: var(--font-jbm), "JetBrains Mono", monospace;
 }
 
-/* Light theme = default token layer */
+/* Light theme = default token layer — clean monochrome + one dark accent.
+   Neutral near-white ground, pure white surfaces, ink text, and DEEP VIOLET
+   as the single accent so both themes share the same brand hue. Hierarchy
+   still comes from weight, size and block inversion (brutalist print look),
+   and status greens stay clearly distinct from the accent. */
 :root {
-  --bg: #f4f1ea;        /* warm paper — toned down so decorative detail reads */
-  --surface: #ece8e0;   /* recessed cards / inputs                             */
-  --elevated: #e6e1d7;  /* sidebar / higher panel                              */
-  --fg: #18181b;
-  --muted: #52525b;
-  --subtle: #5f5f67;
-  --faint: #83838c;
-  --line: #000000;
-  --brand: #7c3aed;
-  --brand-sec: #9333ea;
+  --bg: #f5f5f3;        /* neutral near-white — no warm cast               */
+  --surface: #ffffff;   /* cards / inputs — pure white, crisp edges        */
+  --elevated: #e9e9e7;  /* sidebar / higher panel                          */
+  --fg: #131316;
+  --muted: #3e3e44;
+  --subtle: #5b5b62;
+  --faint: #8a8a90;
+  --line: #131316;
+  --brand: #6d28d9;     /* deep violet — 6.5:1 on bg as text               */
+  --brand-sec: #7c3aed;
   --on-accent: #ffffff;
   --success: #15803d;
   --danger: #b91c1c;
 
-  /* Decorative layer — tuned to stay visible on paper (deeper purple, more alpha) */
-  --grid-dot: rgba(124, 58, 237, 0.13);
-  --glow: rgba(147, 51, 234, 0.10);
-  --glow-soft: rgba(147, 51, 234, 0.08);
-  --ghost-from: rgba(124, 58, 237, 0.12);
-  --ghost-to: rgba(147, 51, 234, 0.05);
-  --ghost-num: rgba(24, 24, 27, 0.05);
+  /* Decorative layer — ink with a violet cast */
+  --grid-dot: rgba(109, 40, 217, 0.15);
+  --glow: rgba(124, 58, 237, 0.10);
+  --glow-soft: rgba(124, 58, 237, 0.07);
+  --ghost-from: rgba(109, 40, 217, 0.16);
+  --ghost-to: rgba(124, 58, 237, 0.05);
+  --ghost-num: rgba(19, 19, 22, 0.06);
   --raise-1: rgba(0, 0, 0, 0.08);
-  --raise-2: rgba(124, 58, 237, 0.05);
-  --img-glow: 0 10px 30px rgba(0, 0, 0, 0.14), 0 3px 10px rgba(0, 0, 0, 0.08);
+  --raise-2: rgba(109, 40, 217, 0.05);
+  --img-glow: 8px 8px 0 rgba(19, 19, 22, 0.9);
+  --hard-shadow: rgba(19, 19, 22, 0.9);
 }
 
-/* Dark theme (default active — see ThemeProvider defaultTheme="dark") */
+/* Dark theme (default active — see ThemeProvider defaultTheme="dark")
+   The original luminous violet identity on near-black, carried over into
+   the brutalist structure (hard offset shadows instead of blur glows). */
 .dark {
   --bg: #0b0d0d;
   --surface: #111111;
@@ -68,16 +76,17 @@
   --success: #22c55e;
   --danger: #f87171;
 
-  /* Decorative layer — original luminous-on-black values */
+  /* Decorative layer — violet on black */
   --grid-dot: rgba(183, 153, 255, 0.12);
   --glow: rgba(201, 101, 234, 0.07);
   --glow-soft: rgba(201, 101, 234, 0.06);
-  --ghost-from: rgba(201, 101, 234, 0.09);
-  --ghost-to: rgba(183, 153, 255, 0.035);
+  --ghost-from: rgba(183, 153, 255, 0.16);
+  --ghost-to: rgba(183, 153, 255, 0.045);
   --ghost-num: rgba(255, 255, 255, 0.045);
   --raise-1: rgba(255, 255, 255, 0.18);
-  --raise-2: rgba(255, 255, 255, 0.04);
-  --img-glow: 0 0 40px rgba(183, 153, 255, 0.20), 0 0 80px rgba(201, 101, 234, 0.10);
+  --raise-2: rgba(183, 153, 255, 0.05);
+  --img-glow: 8px 8px 0 rgba(183, 153, 255, 0.5);
+  --hard-shadow: rgba(183, 153, 255, 0.85);
 }
 
 html {
@@ -90,6 +99,12 @@ body {
   line-height: 1.6;
 }
 
+/* Acid selection — part of the brand language */
+::selection {
+  background: var(--brand);
+  color: var(--bg);
+}
+
 @keyframes blink {
   0%, 49% { opacity: 1; }
   50%, 100% { opacity: 0; }
@@ -98,6 +113,41 @@ body {
 @keyframes ticker {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
+}
+
+/* Full-bleed kinetic band — giant outlined text sliding edge to edge */
+@keyframes marquee-slow {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Hero entrance — plays once on load (no scroll gating, LCP-friendly).
+   Each block opts in with .hero-rise + an optional --d delay. */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-rise {
+  opacity: 0;
+  animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--d, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none !important; }
+  .hero-rise {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Hard offset shadows — brutalist depth instead of blur */
+.shadow-hard {
+  box-shadow: 4px 4px 0 var(--hard-shadow);
+}
+.shadow-hard-sm {
+  box-shadow: 3px 3px 0 var(--hard-shadow);
 }
 
 .text-shadow-brand {
@@ -111,7 +161,7 @@ body {
   color: var(--ghost-num);
 }
 
-/* Raised / framed inner shadow on outline buttons — flips per theme */
+/* Raised / framed inner shadow on outline inputs — flips per theme */
 .shadow-raised {
   box-shadow: inset 0 1px 0 var(--raise-1), inset 0 0 12px var(--raise-2);
 }
