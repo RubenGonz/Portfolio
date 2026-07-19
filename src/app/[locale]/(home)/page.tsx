@@ -12,17 +12,23 @@ import { getStack } from "@/data/stack";
 import { getHomeContent } from "@/data/settings";
 
 const Divider = () => (
-  <div className="h-px bg-line/5 mx-6 md:mx-16" />
+  <div className="h-[2px] bg-line/10 mx-6 md:mx-16" />
 );
 
+/* Acid strip — solid accent band with bold scrolling stack keywords */
 const TickerStrip = ({ text }: { text: string }) => (
-  <div className="border-t border-b border-line/4 py-2.5 overflow-hidden">
+  <div className="bg-brand py-3 overflow-hidden select-none" aria-hidden="true">
     <div
-      className="flex whitespace-nowrap w-max"
-      style={{ animation: "ticker 60s linear infinite" }}
+      className="marquee-track flex whitespace-nowrap w-max"
+      style={{ animation: "ticker 45s linear infinite" }}
     >
       {[0, 1, 2, 3].map((i) => (
-        <span key={i} className="font-inputmono text-[9px] text-muted tracking-[0.15em]">{text}       </span>
+        <span
+          key={i}
+          className="font-display font-bold uppercase text-on-accent text-sm md:text-base tracking-[0.1em] pr-8"
+        >
+          {text}
+        </span>
       ))}
     </div>
   </div>

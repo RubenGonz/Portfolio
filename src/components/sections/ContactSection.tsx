@@ -43,10 +43,10 @@ export const ContactSection = ({ contact }: { contact: ContactContent }) => {
         <GhostNumber>05</GhostNumber>
 
         <div>
-          <h2 className="font-n27 font-bold italic text-fg text-3xl md:text-5xl mb-2 md:mb-3 leading-tight tracking-tight">
+          <h2 className="font-display font-bold uppercase text-fg text-4xl md:text-6xl mb-3 md:mb-4 leading-[0.95] tracking-tight">
             {contact.headline}
           </h2>
-          <p className="font-inputmono text-muted text-xs leading-relaxed mb-6 md:mb-8">
+          <p className="font-mono text-muted text-xs leading-relaxed mb-6 md:mb-8">
             {contact.subtext.split("\n").map((line, i, arr) => (
               <span key={i}>{line}{i < arr.length - 1 && <br />}</span>
             ))}
@@ -54,7 +54,7 @@ export const ContactSection = ({ contact }: { contact: ContactContent }) => {
           <div className="flex flex-col gap-3">
             <a
               href={`mailto:${siteConfig.email}`}
-              className="font-inputmono text-xs text-muted hover:text-fg transition-colors flex items-center gap-2 break-all cursor-pointer"
+              className="font-mono text-xs text-muted hover:text-fg transition-colors flex items-center gap-2 break-all cursor-pointer"
             >
               <span className="text-subtle shrink-0" aria-hidden="true">→</span>
               {siteConfig.email}
@@ -63,7 +63,7 @@ export const ContactSection = ({ contact }: { contact: ContactContent }) => {
               href={siteConfig.social.linkedin.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-inputmono text-xs text-muted hover:text-fg transition-colors flex items-center gap-2 cursor-pointer"
+              className="font-mono text-xs text-muted hover:text-fg transition-colors flex items-center gap-2 cursor-pointer"
             >
               <span className="text-subtle shrink-0" aria-hidden="true">→</span>
               {siteConfig.social.linkedin.handle} ↗
@@ -72,7 +72,7 @@ export const ContactSection = ({ contact }: { contact: ContactContent }) => {
               href={siteConfig.social.github.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-inputmono text-xs text-muted hover:text-fg transition-colors flex items-center gap-2 cursor-pointer"
+              className="font-mono text-xs text-muted hover:text-fg transition-colors flex items-center gap-2 cursor-pointer"
             >
               <span className="text-subtle shrink-0" aria-hidden="true">→</span>
               {siteConfig.social.github.handle} ↗
@@ -85,7 +85,7 @@ export const ContactSection = ({ contact }: { contact: ContactContent }) => {
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="contact-email"
-              className="font-inputmono text-[11px] text-muted uppercase tracking-[0.18em]"
+              className="font-mono text-[11px] text-muted uppercase tracking-[0.18em]"
             >
               {t("emailLabel")}
             </label>
@@ -95,15 +95,15 @@ export const ContactSection = ({ contact }: { contact: ContactContent }) => {
               name="email"
               required
               disabled={status === "sending" || status === "success"}
-              className="font-inputmono text-xs bg-surface border border-line/10 text-fg px-4 py-3
-                focus:outline-none focus:border-brand/40 transition-colors disabled:opacity-50"
+              className="font-mono text-xs bg-surface border-2 border-line/20 text-fg px-4 py-3
+                focus:outline-none focus:border-brand transition-colors disabled:opacity-50"
             />
           </div>
 
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="contact-message"
-              className="font-inputmono text-[11px] text-muted uppercase tracking-[0.18em]"
+              className="font-mono text-[11px] text-muted uppercase tracking-[0.18em]"
             >
               {t("messageLabel")}
             </label>
@@ -113,16 +113,16 @@ export const ContactSection = ({ contact }: { contact: ContactContent }) => {
               rows={5}
               required
               disabled={status === "sending" || status === "success"}
-              className="font-inputmono text-xs bg-surface border border-line/10 text-fg px-4 py-3
-                focus:outline-none focus:border-brand/40 transition-colors resize-none disabled:opacity-50"
+              className="font-mono text-xs bg-surface border-2 border-line/20 text-fg px-4 py-3
+                focus:outline-none focus:border-brand transition-colors resize-none disabled:opacity-50"
             />
           </div>
 
           {status === "success" && (
-            <p className="font-inputmono text-xs text-brand">{t("success")}</p>
+            <p className="font-mono text-xs text-brand">{t("success")}</p>
           )}
           {status === "error" && (
-            <p className="font-inputmono text-xs text-danger">{t("error")}</p>
+            <p className="font-mono text-xs text-danger">{t("error")}</p>
           )}
 
           <Button type="submit" disabled={status === "sending" || status === "success"} className="w-full md:w-fit">
