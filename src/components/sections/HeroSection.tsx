@@ -36,47 +36,45 @@ export const HeroSection = async ({ hero, cvUrl }: { hero: HeroContent; cvUrl?: 
         ELCHE · ES
       </div>
 
-      {/* Content anchored to the bottom of the viewport */}
+      {/* Content anchored to the bottom of the viewport.
+         Hierarchy: role as a small label, the RUBENGONZ brand as a moderate
+         protagonist, the full name right under it, and a description that
+         keeps real presence instead of being crushed by a giant title. */}
       <section className="relative z-10 flex flex-col justify-end min-h-screen px-6 md:px-16 pb-14 md:pb-20 pt-32">
         <p
-          className="hero-rise font-mono font-bold text-brand text-[11px] md:text-xs tracking-[0.3em] uppercase mb-4"
+          className="hero-rise font-mono font-bold bg-brand text-on-accent w-fit text-[10px] md:text-[11px] tracking-[0.25em] uppercase px-2.5 py-1 mb-5"
           style={{ ["--d" as string]: "0s" }}
+        >
+          {titleLines.join(" ")}
+        </p>
+
+        <h1
+          className="hero-rise font-display font-bold uppercase leading-[0.9] tracking-tight text-fg mb-3
+            text-[clamp(2.5rem,7vw,5.25rem)]"
+          style={{ ["--d" as string]: "0.08s" }}
+        >
+          <span>ruben</span>
+          <span style={{ color: "transparent", WebkitTextStroke: "2px var(--fg)" }}>gonz</span>
+        </h1>
+
+        <p
+          className="hero-rise font-mono font-bold text-brand text-sm md:text-lg tracking-wide mb-8 md:mb-10"
+          style={{ ["--d" as string]: "0.12s" }}
         >
           Rubén González Rodríguez
         </p>
 
-        <h1
-          className="hero-rise font-display font-bold uppercase leading-[0.85] tracking-tight text-fg mb-8 md:mb-10
-            text-[clamp(3.2rem,13vw,9.5rem)]"
-          style={{ ["--d" as string]: "0.08s" }}
-        >
-          {titleLines.map((line, i) => (
-            <span
-              key={i}
-              className="block"
-              /* Last line renders outlined — hollow display type over the particles */
-              style={
-                i === titleLines.length - 1 && titleLines.length > 1
-                  ? { color: "transparent", WebkitTextStroke: "2px var(--fg)" }
-                  : undefined
-              }
-            >
-              {line}
-            </span>
-          ))}
-        </h1>
-
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
           <div
-            className="hero-rise max-w-md border-2 border-line/25 bg-bg/75 backdrop-blur-sm p-5 shadow-hard-sm"
+            className="hero-rise max-w-lg border-2 border-line/25 bg-bg/75 backdrop-blur-sm p-5 md:p-6"
             style={{ ["--d" as string]: "0.16s" }}
           >
             {hero.tagline && (
-              <p className="font-mono font-bold text-brand text-[10px] tracking-[0.2em] uppercase mb-3">
+              <p className="font-mono font-bold text-brand text-[10px] md:text-[11px] tracking-[0.2em] uppercase mb-3">
                 {hero.tagline}
               </p>
             )}
-            <p className="font-mono text-muted text-xs md:text-sm leading-relaxed">
+            <p className="font-mono text-muted text-sm md:text-base leading-relaxed">
               {hero.description}
             </p>
           </div>
