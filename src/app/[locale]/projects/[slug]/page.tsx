@@ -50,7 +50,9 @@ export default async function ProjectPage({ params }: Props) {
           <BackLink label={t("back")} fallbackHref="/projects" />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
-            <div>
+            {/* min-w-0 lets the column shrink below its content so the
+               uppercase title wraps instead of running under the image */}
+            <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-3 mb-5">
                 <span className="font-mono text-[11px] text-faint tracking-widest">{project.year}</span>
                 <StatusBadge status={project.status} />
@@ -62,7 +64,7 @@ export default async function ProjectPage({ params }: Props) {
                 )}
               </div>
 
-              <h1 className="font-display font-bold uppercase text-fg text-[clamp(2.2rem,6vw,4rem)] leading-[0.92] tracking-tight mb-6">
+              <h1 className="font-display font-bold uppercase text-fg text-[clamp(1.9rem,4.5vw,3rem)] leading-[0.95] tracking-tight mb-6 break-words">
                 {project.title}
               </h1>
 

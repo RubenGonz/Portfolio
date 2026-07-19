@@ -56,7 +56,7 @@ export default async function CoursePage({ params }: Props) {
             <StatusBadge status={course.status} />
           </div>
 
-          <h1 className="font-display font-bold uppercase text-fg text-[clamp(2rem,5vw,3.5rem)] leading-[0.92] tracking-tight mb-6 max-w-3xl">
+          <h1 className="font-display font-bold uppercase text-fg text-[clamp(1.75rem,4.5vw,3rem)] leading-[0.95] tracking-tight mb-6 max-w-3xl break-words">
             {course.title}
           </h1>
 
