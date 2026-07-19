@@ -37,8 +37,7 @@ export const ProjectGallery = ({ images }: Props) => {
       <div className="flex flex-col gap-3">
         <button
           onClick={() => setLightbox(true)}
-          className="relative w-full aspect-video overflow-hidden border border-line/8 cursor-zoom-in group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
-          style={{ boxShadow: "var(--img-glow)" }}
+          className="relative w-full aspect-video overflow-hidden border-2 border-line/15 cursor-zoom-in group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
           aria-label={t("expandImage")}
         >
           <div className={`img-skeleton${mainLoaded ? " loaded" : ""}`} aria-hidden="true" />

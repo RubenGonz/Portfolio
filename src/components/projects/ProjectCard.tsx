@@ -13,8 +13,7 @@ export const ProjectCard = ({ project, headingLevel = 3 }: Props) => {
     <Link
       href={`/projects/${project.slug}`}
       className="group block border-2 border-line/20 bg-surface overflow-hidden cursor-pointer
-        hover:border-brand hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-hard
-        transition-all duration-150"
+        hover:border-brand transition-colors duration-150"
     >
       <div className="p-5 md:p-7">
         <div className="flex items-start justify-between gap-4 mb-3 md:mb-4">
