@@ -49,18 +49,18 @@ export default async function CoursePage({ params }: Props) {
           <BackLink label={t("back")} fallbackHref="/courses" />
 
           <div className="flex flex-wrap items-center gap-3 mb-5">
-            <span className="font-inputmono text-[11px] text-brand tracking-widest uppercase">{course.platform}</span>
+            <span className="font-mono text-[11px] text-brand tracking-widest uppercase">{course.platform}</span>
             <span className="text-faint text-[9px]">·</span>
-            <span className="font-inputmono text-[11px] text-subtle tracking-widest">{course.year}</span>
+            <span className="font-mono text-[11px] text-subtle tracking-widest">{course.year}</span>
             <span className="text-faint text-[9px]">·</span>
             <StatusBadge status={course.status} />
           </div>
 
-          <h1 className="font-n27 font-bold italic text-fg text-[clamp(2rem,5vw,3.5rem)] leading-[0.92] tracking-tight mb-6 max-w-3xl">
+          <h1 className="font-display font-bold uppercase text-fg text-[clamp(2rem,5vw,3.5rem)] leading-[0.92] tracking-tight mb-6 max-w-3xl">
             {course.title}
           </h1>
 
-          <p className="font-inputmono text-muted text-sm leading-relaxed max-w-2xl mb-8">
+          <p className="font-mono text-muted text-sm leading-relaxed max-w-2xl mb-8">
             {course.shortDescription}
           </p>
 
@@ -81,7 +81,7 @@ export default async function CoursePage({ params }: Props) {
           <SectionHeader label={t("aboutCourse")} />
           <div className="flex flex-col gap-4 max-w-3xl">
             {course.fullDescription.split("\n\n").map((para, i) => (
-              <p key={i} className="font-inputmono text-muted text-sm leading-relaxed">{para}</p>
+              <p key={i} className="font-mono text-muted text-sm leading-relaxed">{para}</p>
             ))}
           </div>
         </section>
@@ -92,12 +92,12 @@ export default async function CoursePage({ params }: Props) {
             <div className="grid grid-cols-1 min-[640px]:grid-cols-2 gap-4">
               {course.topics.map((topic) => (
                 <div key={topic.label} className="border border-line/5 bg-line/1 px-5 py-4">
-                  <p className="font-inputmono text-[11px] text-brand tracking-widest uppercase mb-3">{topic.label}</p>
+                  <p className="font-mono text-[11px] text-brand tracking-widest uppercase mb-3">{topic.label}</p>
                   <ul className="flex flex-col gap-1.5">
                     {topic.items.map((item) => (
                       <li key={item} className="flex items-start gap-2">
-                        <span className="text-brand font-inputmono text-xs shrink-0 mt-0.5">→</span>
-                        <span className="font-inputmono text-muted text-xs leading-relaxed">{item}</span>
+                        <span className="text-brand font-mono text-xs shrink-0 mt-0.5">→</span>
+                        <span className="font-mono text-muted text-xs leading-relaxed">{item}</span>
                       </li>
                     ))}
                   </ul>

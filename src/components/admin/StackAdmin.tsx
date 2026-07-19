@@ -65,7 +65,7 @@ function TierColumn({
       onDragLeave={onDragLeave}
       onDrop={onDropColumn}
     >
-      <p className="font-inputmono text-[10px] tracking-widest uppercase text-subtle">{tier}</p>
+      <p className="font-mono text-[10px] tracking-widest uppercase text-subtle">{tier}</p>
 
       <input
         ref={inputRef}
@@ -74,7 +74,7 @@ function TierColumn({
         onChange={(e) => setInput(e.target.value)}
         onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); submit(); } }}
         placeholder="Add…"
-        className="font-inputmono text-xs bg-surface border border-dashed border-line/15 px-2 py-1.5
+        className="font-mono text-xs bg-surface border border-dashed border-line/15 px-2 py-1.5
           text-fg focus:border-brand/40 focus:outline-none transition-colors w-full"
       />
 
@@ -88,11 +88,11 @@ function TierColumn({
           }}
           className="flex items-center justify-between border border-line/10 bg-surface px-3 py-1.5 cursor-grab active:opacity-50 select-none"
         >
-          <span className="font-inputmono text-xs text-fg">{item.name}</span>
+          <span className="font-mono text-xs text-fg">{item.name}</span>
           <button
             type="button"
             onClick={() => onDelete(item.id)}
-            className="font-inputmono text-[11px] text-subtle hover:text-danger transition-colors ml-2 cursor-pointer"
+            className="font-mono text-[11px] text-subtle hover:text-danger transition-colors ml-2 cursor-pointer"
           >
             ×
           </button>
@@ -136,7 +136,7 @@ export function StackAdmin({ categories }: { categories: StackCategory[] }) {
 
         return (
           <div key={cat.label}>
-            <p className="font-inputmono text-[11px] tracking-widest uppercase text-subtle mb-3 pb-2 border-b border-line/6">
+            <p className="font-mono text-[11px] tracking-widest uppercase text-subtle mb-3 pb-2 border-b border-line/6">
               {cat.label}
             </p>
             <div className="grid grid-cols-3 gap-4">

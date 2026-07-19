@@ -25,7 +25,7 @@ export function ContactEditForm({ home }: { home: HomeEdit }) {
           );
         }}
       />
-      {error && <p className="font-inputmono text-[11px] text-danger">{error}</p>}
+      {error && <p className="font-mono text-[11px] text-danger">{error}</p>}
       <SubmitButton label="Save Changes" />
     </form>
   );

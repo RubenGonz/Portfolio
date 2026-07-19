@@ -17,7 +17,7 @@ export function FormField({
 }: FormFieldProps) {
   return (
     <label className="flex flex-col gap-1.5">
-      <span className="font-inputmono text-[11px] tracking-widest uppercase text-subtle">
+      <span className="font-mono text-[11px] tracking-widest uppercase text-subtle">
         {label}
         {required && <span className="text-danger ml-1">*</span>}
       </span>
@@ -26,10 +26,10 @@ export function FormField({
         type={type}
         defaultValue={defaultValue}
         required={required}
-        className="font-inputmono text-sm bg-surface border border-line/10 px-3 py-2
+        className="font-mono text-sm bg-surface border border-line/10 px-3 py-2
           text-fg focus:border-brand/50 focus:outline-none transition-colors"
       />
-      {hint && <span className="font-inputmono text-[10px] text-subtle/60">{hint}</span>}
+      {hint && <span className="font-mono text-[10px] text-subtle/60">{hint}</span>}
     </label>
   );
 }
@@ -53,7 +53,7 @@ export function TextareaField({
 }: TextareaFieldProps) {
   return (
     <label className="flex flex-col gap-1.5">
-      <span className="font-inputmono text-[11px] tracking-widest uppercase text-subtle">
+      <span className="font-mono text-[11px] tracking-widest uppercase text-subtle">
         {label}
         {required && <span className="text-danger ml-1">*</span>}
       </span>
@@ -62,10 +62,10 @@ export function TextareaField({
         defaultValue={defaultValue}
         required={required}
         rows={rows}
-        className="font-inputmono text-sm bg-surface border border-line/10 px-3 py-2
+        className="font-mono text-sm bg-surface border border-line/10 px-3 py-2
           text-fg focus:border-brand/50 focus:outline-none transition-colors resize-y"
       />
-      {hint && <span className="font-inputmono text-[10px] text-subtle/60">{hint}</span>}
+      {hint && <span className="font-mono text-[10px] text-subtle/60">{hint}</span>}
     </label>
   );
 }
@@ -80,13 +80,13 @@ interface SelectFieldProps {
 export function SelectField({ label, name, defaultValue, options }: SelectFieldProps) {
   return (
     <label className="flex flex-col gap-1.5">
-      <span className="font-inputmono text-[11px] tracking-widest uppercase text-subtle">
+      <span className="font-mono text-[11px] tracking-widest uppercase text-subtle">
         {label}
       </span>
       <select
         name={name}
         defaultValue={defaultValue}
-        className="font-inputmono text-sm bg-surface border border-line/10 px-3 py-2
+        className="font-mono text-sm bg-surface border border-line/10 px-3 py-2
           text-fg focus:border-brand/50 focus:outline-none transition-colors"
       >
         {options.map((o) => (

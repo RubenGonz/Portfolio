@@ -41,18 +41,18 @@ function UploadField({
 
   return (
     <div className="flex flex-col gap-2">
-      <span className="font-inputmono text-[11px] text-muted tracking-widest uppercase">{label}</span>
+      <span className="font-mono text-[11px] text-muted tracking-widest uppercase">{label}</span>
       {currentUrl && (
-        <p className="font-inputmono text-[11px] text-subtle truncate">{currentUrl}</p>
+        <p className="font-mono text-[11px] text-subtle truncate">{currentUrl}</p>
       )}
       <label className={`flex items-center gap-3 border border-dashed border-line/20 px-4 py-3 cursor-pointer hover:border-brand/40 transition-colors ${busy ? "opacity-50 pointer-events-none" : ""}`}>
         <input ref={fileRef} type="file" accept={accept} onChange={handleChange} className="sr-only" />
-        <span className="font-inputmono text-[11px] text-muted tracking-widest uppercase">
+        <span className="font-mono text-[11px] text-muted tracking-widest uppercase">
           {busy ? "Uploading…" : currentUrl ? "Replace file" : "Choose file"}
         </span>
-        <span className="font-inputmono text-[10px] text-faint">{hint}</span>
+        <span className="font-mono text-[10px] text-faint">{hint}</span>
       </label>
-      {error && <p className="font-inputmono text-[11px] text-danger">{error}</p>}
+      {error && <p className="font-mono text-[11px] text-danger">{error}</p>}
     </div>
   );
 }

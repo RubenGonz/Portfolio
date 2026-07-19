@@ -52,7 +52,7 @@ export const ProjectGallery = ({ images }: Props) => {
             onLoad={() => setMainLoaded(true)}
           />
           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-200 flex items-center justify-center">
-            <span className="font-inputmono text-[10px] tracking-widest uppercase text-white/0 group-hover:text-white/70 transition-colors duration-200">
+            <span className="font-mono text-[10px] tracking-widest uppercase text-white/0 group-hover:text-white/70 transition-colors duration-200">
               {t("expand")}
             </span>
           </div>
@@ -107,7 +107,7 @@ export const ProjectGallery = ({ images }: Props) => {
 
             <button
               onClick={() => setLightbox(false)}
-              className="absolute -top-10 right-0 font-inputmono text-xs text-white/50 hover:text-white transition-colors tracking-widest uppercase cursor-pointer"
+              className="absolute -top-10 right-0 font-mono text-xs text-white/50 hover:text-white transition-colors tracking-widest uppercase cursor-pointer"
             >
               {t("close")}
             </button>
@@ -117,14 +117,14 @@ export const ProjectGallery = ({ images }: Props) => {
                 <button
                   onClick={() => setActive((i) => (i - 1 + images.length) % images.length)}
                   aria-label={t("previous")}
-                  className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-12 font-inputmono text-xs text-white/50 hover:text-white transition-colors p-2 cursor-pointer"
+                  className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-12 font-mono text-xs text-white/50 hover:text-white transition-colors p-2 cursor-pointer"
                 >
                   ←
                 </button>
                 <button
                   onClick={() => setActive((i) => (i + 1) % images.length)}
                   aria-label={t("next")}
-                  className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-12 font-inputmono text-xs text-white/50 hover:text-white transition-colors p-2 cursor-pointer"
+                  className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-12 font-mono text-xs text-white/50 hover:text-white transition-colors p-2 cursor-pointer"
                 >
                   →
                 </button>
@@ -133,7 +133,7 @@ export const ProjectGallery = ({ images }: Props) => {
           </div>
 
           {images.length > 1 && (
-            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 font-inputmono text-[11px] text-white/40 tracking-widest">
+            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 font-mono text-[11px] text-white/40 tracking-widest">
               {active + 1} / {images.length}
             </div>
           )}

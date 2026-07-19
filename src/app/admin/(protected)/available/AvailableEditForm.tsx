@@ -13,10 +13,10 @@ export function AvailableEditForm({ home }: { home: HomeEdit }) {
   return (
     <form action={action} className="flex flex-col gap-5 max-w-2xl">
       <div className="flex flex-col gap-1.5">
-        <span className="font-inputmono text-[11px] text-muted tracking-widest uppercase">Status</span>
+        <span className="font-mono text-[11px] text-muted tracking-widest uppercase">Status</span>
         <label className="flex items-center gap-2 cursor-pointer">
           <input type="checkbox" name="available" defaultChecked={home.available} className="accent-brand" />
-          <span className="font-inputmono text-xs text-muted">Show available badge in header</span>
+          <span className="font-mono text-xs text-muted">Show available badge in header</span>
         </label>
       </div>
 
@@ -32,7 +32,7 @@ export function AvailableEditForm({ home }: { home: HomeEdit }) {
         )}
       />
 
-      {error && <p className="font-inputmono text-[11px] text-danger">{error}</p>}
+      {error && <p className="font-mono text-[11px] text-danger">{error}</p>}
       <SubmitButton label="Save Changes" />
     </form>
   );

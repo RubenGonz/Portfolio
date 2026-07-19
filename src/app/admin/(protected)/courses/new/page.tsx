@@ -49,7 +49,7 @@ export default function NewCoursePage() {
           }}
         />
 
-        {error && <p className="font-inputmono text-[11px] text-danger">{error}</p>}
+        {error && <p className="font-mono text-[11px] text-danger">{error}</p>}
         <SubmitButton label="Create Course" />
       </form>
     </div>

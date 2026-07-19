@@ -52,21 +52,21 @@ export default async function ProjectPage({ params }: Props) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
             <div>
               <div className="flex flex-wrap items-center gap-3 mb-5">
-                <span className="font-inputmono text-[11px] text-faint tracking-widest">{project.year}</span>
+                <span className="font-mono text-[11px] text-faint tracking-widest">{project.year}</span>
                 <StatusBadge status={project.status} />
                 {project.role && (
                   <>
                     <span className="text-faint text-[9px]">·</span>
-                    <span className="font-inputmono text-[11px] text-faint">{project.role}</span>
+                    <span className="font-mono text-[11px] text-faint">{project.role}</span>
                   </>
                 )}
               </div>
 
-              <h1 className="font-n27 font-bold italic text-fg text-[clamp(2.2rem,6vw,4rem)] leading-[0.92] tracking-tight mb-6">
+              <h1 className="font-display font-bold uppercase text-fg text-[clamp(2.2rem,6vw,4rem)] leading-[0.92] tracking-tight mb-6">
                 {project.title}
               </h1>
 
-              <p className="font-inputmono text-muted text-sm leading-relaxed mb-6">
+              <p className="font-mono text-muted text-sm leading-relaxed mb-6">
                 {project.shortDescription}
               </p>
 
@@ -90,7 +90,7 @@ export default async function ProjectPage({ params }: Props) {
           <SectionHeader label={t("about")} />
           <div className="flex flex-col gap-4 max-w-3xl">
             {project.fullDescription.split("\n\n").map((para, i) => (
-              <p key={i} className="font-inputmono text-muted text-sm leading-relaxed">{para}</p>
+              <p key={i} className="font-mono text-muted text-sm leading-relaxed">{para}</p>
             ))}
           </div>
         </section>
@@ -101,8 +101,8 @@ export default async function ProjectPage({ params }: Props) {
             <div className="grid grid-cols-1 min-[640px]:grid-cols-2 gap-3">
               {project.highlights.map((highlight, i) => (
                 <div key={i} className="flex gap-3 border border-line/5 bg-line/1 px-4 py-3">
-                  <span className="text-brand font-inputmono text-xs shrink-0 mt-0.5">→</span>
-                  <p className="font-inputmono text-muted text-xs leading-relaxed">{highlight}</p>
+                  <span className="text-brand font-mono text-xs shrink-0 mt-0.5">→</span>
+                  <p className="font-mono text-muted text-xs leading-relaxed">{highlight}</p>
                 </div>
               ))}
             </div>

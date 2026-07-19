@@ -46,7 +46,7 @@ export function ImagesEditor({ defaultValue = [] }: Props) {
 
   return (
     <div className="flex flex-col gap-3">
-      <span className="font-inputmono text-[11px] text-muted tracking-widest uppercase">Images</span>
+      <span className="font-mono text-[11px] text-muted tracking-widest uppercase">Images</span>
 
       <div className="flex flex-col gap-2">
         <div className="flex gap-2">
@@ -55,14 +55,14 @@ export function ImagesEditor({ defaultValue = [] }: Props) {
             placeholder="Name (e.g. hero, dashboard, mobile)"
             value={pendingName}
             onChange={(e) => setPendingName(e.target.value)}
-            className="flex-1 bg-surface border border-line/10 px-3 py-2 font-inputmono text-xs text-fg placeholder:text-faint focus:outline-none focus:border-brand/50"
+            className="flex-1 bg-surface border border-line/10 px-3 py-2 font-mono text-xs text-fg placeholder:text-faint focus:outline-none focus:border-brand/50"
           />
           <input
             type="text"
             placeholder="Alt text (accessibility)"
             value={pendingAlt}
             onChange={(e) => setPendingAlt(e.target.value)}
-            className="flex-1 bg-surface border border-line/10 px-3 py-2 font-inputmono text-xs text-fg placeholder:text-faint focus:outline-none focus:border-brand/50"
+            className="flex-1 bg-surface border border-line/10 px-3 py-2 font-mono text-xs text-fg placeholder:text-faint focus:outline-none focus:border-brand/50"
           />
         </div>
         <label className={`flex items-center gap-3 border border-dashed border-line/20 px-4 py-3 cursor-pointer hover:border-brand/40 transition-colors ${uploading ? "opacity-50 pointer-events-none" : ""}`}>
@@ -73,25 +73,25 @@ export function ImagesEditor({ defaultValue = [] }: Props) {
             onChange={handleFileChange}
             className="sr-only"
           />
-          <span className="font-inputmono text-[11px] text-muted tracking-widest uppercase">
+          <span className="font-mono text-[11px] text-muted tracking-widest uppercase">
             {uploading ? "Uploading…" : "Choose image"}
           </span>
-          <span className="font-inputmono text-[10px] text-faint">JPEG · PNG · WebP · GIF · max 5 MB</span>
+          <span className="font-mono text-[10px] text-faint">JPEG · PNG · WebP · GIF · max 5 MB</span>
         </label>
-        {uploadError && <p className="font-inputmono text-[11px] text-danger">{uploadError}</p>}
+        {uploadError && <p className="font-mono text-[11px] text-danger">{uploadError}</p>}
       </div>
 
       {images.map((img, i) => (
         <div key={i} className="flex items-start gap-2 border border-line/10 px-3 py-2">
           <div className="flex-1 min-w-0 flex flex-col gap-0.5">
-            <p className="font-inputmono text-xs text-fg">{img.name || <span className="text-faint">—</span>}</p>
-            <p className="font-inputmono text-[11px] text-subtle truncate">{img.src}</p>
-            <p className="font-inputmono text-[10px] text-faint">{img.alt || "—"}</p>
+            <p className="font-mono text-xs text-fg">{img.name || <span className="text-faint">—</span>}</p>
+            <p className="font-mono text-[11px] text-subtle truncate">{img.src}</p>
+            <p className="font-mono text-[10px] text-faint">{img.alt || "—"}</p>
           </div>
           <button
             type="button"
             onClick={() => remove(i)}
-            className="font-inputmono text-xs text-faint hover:text-danger transition-colors shrink-0 pt-0.5 cursor-pointer"
+            className="font-mono text-xs text-faint hover:text-danger transition-colors shrink-0 pt-0.5 cursor-pointer"
           >
             ×
           </button>

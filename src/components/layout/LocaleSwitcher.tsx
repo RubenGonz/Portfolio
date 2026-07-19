@@ -15,7 +15,7 @@ export const LocaleSwitcher = () => {
   };
 
   return (
-    <div className="flex items-center gap-0.5 font-inputmono text-[11px] tracking-widest">
+    <div className="flex items-center gap-0.5 font-mono text-[11px] tracking-widest">
       {routing.locales.map((l, i) => (
         <span key={l} className="flex items-center gap-0.5">
           {i > 0 && <span className="text-subtle/40">/</span>}

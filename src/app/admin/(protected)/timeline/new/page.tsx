@@ -38,12 +38,12 @@ export default function NewTimelineEntryPage() {
           }}
         />
 
-        <label className="flex items-center gap-2 font-inputmono text-[11px] tracking-widest uppercase text-subtle">
+        <label className="flex items-center gap-2 font-mono text-[11px] tracking-widest uppercase text-subtle">
           <input type="checkbox" name="current" className="accent-brand" />
           Current (renders with brand accent + blinking cursor)
         </label>
 
-        {error && <p className="font-inputmono text-[11px] text-danger">{error}</p>}
+        {error && <p className="font-mono text-[11px] text-danger">{error}</p>}
         <SubmitButton label="Create Entry" />
       </form>
     </div>
