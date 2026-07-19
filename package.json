@@ -31,7 +31,8 @@
     "next-themes": "^0.4.6",
     "nodemailer": "^9.0.3",
     "react": "19.1.0",
-    "react-dom": "19.1.0"
+    "react-dom": "19.1.0",
+    "three": "^0.185.1"
   },
   "devDependencies": {
     "@babel/core": "^7.29.7",
@@ -51,6 +52,7 @@
     "@types/nodemailer": "^8.0.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.185.1",
     "babel-jest": "^30.4.1",
     "eslint": "^9",
     "eslint-config-next": "15.5.4",
@@ -60,6 +62,7 @@
     "tailwindcss": "^4",
     "ts-node": "^10.9.2",
     "tsx": "^4.23.0",
-    "typescript": "^5"
+    "typescript": "^5",
+    "ui-ux-pro-max-cli": "^2.11.0"
   }
 }
