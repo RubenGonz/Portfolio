@@ -3,15 +3,60 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
+/* ── Scene tuning ───────────────────────────────────────────────────────────
+   All the knobs in one place. Distances are in world units. */
+const GRID = {
+  colsDesktop: 150,
+  colsMobile: 90, // fewer particles under 768px to keep the frame cheap
+  rows: 64,
+  spacingX: 0.34,
+  spacingZ: 0.42,
+};
+
+const WAVE = {
+  ampX: 0.35,
+  freqX: 0.55,
+  ampZ: 0.25,
+  freqZ: 0.7,
+  speedZ: 0.8, // z-axis wave drifts slower than the x-axis one
+};
+
+const CAMERA = { fov: 60, position: new THREE.Vector3(0, 4.2, 11) };
+
+/* How far the camera drifts toward the pointer (world units) */
+const PARALLAX = { x: 1.4, y: 0.7, easing: 0.05 };
+
+const POINT = { size: 0.065, opacity: 0.8 };
+
+/** Height of the wave field at (x, z) at time t. */
+const waveHeight = (x: number, z: number, t: number) =>
+  Math.sin(x * WAVE.freqX + t) * WAVE.ampX + Math.cos(z * WAVE.freqZ + t * WAVE.speedZ) * WAVE.ampZ;
+
+/** Flat XZ grid of particles, centered on the origin. */
+function createParticleGrid(cols: number): THREE.BufferGeometry {
+  const positions = new Float32Array(cols * GRID.rows * 3);
+  for (let row = 0; row < GRID.rows; row++) {
+    for (let col = 0; col < cols; col++) {
+      const i = (row * cols + col) * 3;
+      positions[i] = (col - cols / 2) * GRID.spacingX;
+      positions[i + 1] = 0;
+      positions[i + 2] = (row - GRID.rows / 2) * GRID.spacingZ;
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  return geometry;
+}
+
 /** Reads the current accent color from the theme tokens. */
 const accentColor = () =>
-  getComputedStyle(document.documentElement).getPropertyValue("--brand").trim() || "#c8f31d";
+  getComputedStyle(document.documentElement).getPropertyValue("--brand").trim() || "#b799ff";
 
 /**
- * Full-bleed Three.js particle terrain behind the hero.
- * A grid of points undulates like a wave field and tilts slightly toward the
- * pointer. Honors prefers-reduced-motion (renders one static frame), pauses
- * when scrolled out of view, and re-reads the accent token on theme change.
+ * Full-bleed Three.js particle terrain behind the hero (and the admin login).
+ * An undulating grid of points, tinted from the --brand token, that drifts
+ * toward the pointer. Honors prefers-reduced-motion (single static frame),
+ * pauses while scrolled out of view, and re-tints on theme change.
  */
 export function HeroCanvas() {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -22,14 +67,15 @@ export function HeroCanvas() {
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    /* ── Scene setup ── */
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(
-      60,
+      CAMERA.fov,
       mount.clientWidth / Math.max(mount.clientHeight, 1),
       0.1,
       100,
     );
-    camera.position.set(0, 4.2, 11);
+    camera.position.copy(CAMERA.position);
     camera.lookAt(0, 0, 0);
 
     const renderer = new THREE.WebGLRenderer({
@@ -41,96 +87,78 @@ export function HeroCanvas() {
     renderer.setSize(mount.clientWidth, mount.clientHeight);
     mount.appendChild(renderer.domElement);
 
-    // Particle grid — fewer columns on small screens to keep the frame cheap
-    const COLS = mount.clientWidth < 768 ? 90 : 150;
-    const ROWS = 64;
-    const SP_X = 0.34;
-    const SP_Z = 0.42;
-    const count = COLS * ROWS;
-    const positions = new Float32Array(count * 3);
-    for (let r = 0; r < ROWS; r++) {
-      for (let c = 0; c < COLS; c++) {
-        const i = (r * COLS + c) * 3;
-        positions[i] = (c - COLS / 2) * SP_X;
-        positions[i + 1] = 0;
-        positions[i + 2] = (r - ROWS / 2) * SP_Z;
-      }
-    }
-    const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-
+    const cols = mount.clientWidth < 768 ? GRID.colsMobile : GRID.colsDesktop;
+    const geometry = createParticleGrid(cols);
     const material = new THREE.PointsMaterial({
       color: new THREE.Color(accentColor()),
-      size: 0.05,
+      size: POINT.size,
       sizeAttenuation: true,
       transparent: true,
-      opacity: 0.8,
+      opacity: POINT.opacity,
       depthWrite: false,
     });
     scene.add(new THREE.Points(geometry, material));
 
-    const pos = geometry.getAttribute("position") as THREE.BufferAttribute;
-    const wave = (t: number) => {
-      for (let i = 0; i < count; i++) {
-        const x = pos.getX(i);
-        const z = pos.getZ(i);
-        pos.setY(i, Math.sin(x * 0.55 + t) * 0.35 + Math.cos(z * 0.7 + t * 0.8) * 0.25);
+    /* ── Animation ── */
+    const positions = geometry.getAttribute("position") as THREE.BufferAttribute;
+    const advanceWave = (t: number) => {
+      for (let i = 0; i < positions.count; i++) {
+        positions.setY(i, waveHeight(positions.getX(i), positions.getZ(i), t));
       }
-      pos.needsUpdate = true;
+      positions.needsUpdate = true;
     };
 
-    // Pointer parallax — eased toward the target each frame
-    const target = { x: 0, y: 0 };
-    const eased = { x: 0, y: 0 };
-    const onPointer = (e: PointerEvent) => {
-      target.x = (e.clientX / window.innerWidth) * 2 - 1;
-      target.y = (e.clientY / window.innerHeight) * 2 - 1;
+    const pointer = { target: { x: 0, y: 0 }, eased: { x: 0, y: 0 } };
+    const onPointerMove = (e: PointerEvent) => {
+      pointer.target.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.target.y = (e.clientY / window.innerHeight) * 2 - 1;
     };
 
     let raf = 0;
     let t = 0;
-    let inView = true;
-    const animate = () => {
-      raf = requestAnimationFrame(animate);
+    const renderFrame = () => {
+      raf = requestAnimationFrame(renderFrame);
       t += 0.016;
-      wave(t);
-      eased.x += (target.x - eased.x) * 0.05;
-      eased.y += (target.y - eased.y) * 0.05;
-      camera.position.x = eased.x * 1.4;
-      camera.position.y = 4.2 - eased.y * 0.7;
+      advanceWave(t);
+      pointer.eased.x += (pointer.target.x - pointer.eased.x) * PARALLAX.easing;
+      pointer.eased.y += (pointer.target.y - pointer.eased.y) * PARALLAX.easing;
+      camera.position.x = pointer.eased.x * PARALLAX.x;
+      camera.position.y = CAMERA.position.y - pointer.eased.y * PARALLAX.y;
       camera.lookAt(0, 0, 0);
       renderer.render(scene, camera);
     };
 
     if (reduced) {
-      wave(1.5);
+      advanceWave(1.5); // a single, already-interesting frame
       renderer.render(scene, camera);
     } else {
-      window.addEventListener("pointermove", onPointer, { passive: true });
-      animate();
+      window.addEventListener("pointermove", onPointerMove, { passive: true });
+      renderFrame();
     }
 
-    // Pause the loop while the hero is off screen
-    const io = new IntersectionObserver(([entry]) => {
+    /* ── Observers ── */
+    // Pause the loop while the canvas is scrolled out of view
+    let inView = true;
+    const intersection = new IntersectionObserver(([entry]) => {
       if (reduced) return;
       if (entry.isIntersecting && !inView) {
         inView = true;
-        animate();
+        renderFrame();
       } else if (!entry.isIntersecting && inView) {
         inView = false;
         cancelAnimationFrame(raf);
       }
     });
-    io.observe(mount);
+    intersection.observe(mount);
 
-    // Re-tint particles when the theme class flips on <html>
-    const mo = new MutationObserver(() => {
+    // Re-tint the particles when the theme class flips on <html>
+    const themeChange = new MutationObserver(() => {
       material.color.set(accentColor());
       if (reduced) renderer.render(scene, camera);
     });
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    themeChange.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 
-    const ro = new ResizeObserver(() => {
+    const resize = new ResizeObserver(() => {
       const w = mount.clientWidth;
       const h = Math.max(mount.clientHeight, 1);
       camera.aspect = w / h;
@@ -138,14 +166,15 @@ export function HeroCanvas() {
       renderer.setSize(w, h);
       if (reduced) renderer.render(scene, camera);
     });
-    ro.observe(mount);
+    resize.observe(mount);
 
+    /* ── Cleanup ── */
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("pointermove", onPointer);
-      io.disconnect();
-      mo.disconnect();
-      ro.disconnect();
+      window.removeEventListener("pointermove", onPointerMove);
+      intersection.disconnect();
+      themeChange.disconnect();
+      resize.disconnect();
       geometry.dispose();
       material.dispose();
       renderer.dispose();

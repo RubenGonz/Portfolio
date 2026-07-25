@@ -58,7 +58,7 @@ export const HeroSection = async ({ hero, cvUrl }: { hero: HeroContent; cvUrl?: 
         </h1>
 
         <p
-          className="hero-rise font-mono font-bold text-brand text-sm md:text-lg tracking-wide mb-8 md:mb-10"
+          className="hero-rise font-mono font-bold text-muted text-sm md:text-lg tracking-wide mb-8 md:mb-10"
           style={{ ["--d" as string]: "0.12s" }}
         >
           Rubén González Rodríguez
