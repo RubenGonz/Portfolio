@@ -22,7 +22,7 @@ const navCard = `group flex flex-col gap-0.5 border border-line/5 bg-line/1
 export const ItemNav = async ({ prev, next, allHref, allLabel }: Props) => {
   const t = await getTranslations("itemNav");
   return (
-  <div className="border-t border-line/5 mt-16 md:mt-24 px-6 md:px-16 py-10 max-w-5xl mx-auto">
+  <div className="border-t border-line/5 px-6 md:px-16 py-10 max-w-5xl mx-auto">
 
     <div className="grid grid-cols-2 gap-4 mb-6">
       {prev ? (
