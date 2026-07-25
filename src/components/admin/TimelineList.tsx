@@ -66,7 +66,7 @@ export function TimelineList({ entries }: { entries: TimelineEntry[] }) {
           onDragStart={() => onDragStart(index)}
           onDragOver={(e) => onDragOver(e, index)}
           onDrop={onDrop}
-          className="flex items-center justify-between border border-line/10 bg-surface px-5 py-3 cursor-grab active:cursor-grabbing active:opacity-60 transition-opacity select-none"
+          className="flex items-center justify-between border-2 border-line/20 bg-surface px-5 py-3 cursor-grab active:cursor-grabbing active:opacity-60 transition-opacity select-none"
         >
           <div className="flex items-center gap-3">
             <span className="text-subtle text-xs">⠿</span>

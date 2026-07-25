@@ -4,7 +4,7 @@ import { useActionState } from "react";
 import { authenticate } from "@/actions/auth";
 import Link from "next/link";
 import { Button } from "@/components/ui";
-import { HeroCanvas } from "@/components/sections/HeroCanvas";
+import { HeroCanvas } from "@/components/sections";
 
 export default function LoginPage() {
   const [errorMessage, formAction, isPending] = useActionState(authenticate, undefined);
@@ -45,8 +45,7 @@ export default function LoginPage() {
             type="email"
             required
             autoComplete="email"
-            className="font-mono text-sm bg-surface border-2 border-line/20 px-3 py-2.5
-              text-fg focus:border-brand focus:outline-none transition-colors"
+            className="field-input"
           />
         </label>
 
@@ -57,8 +56,7 @@ export default function LoginPage() {
             type="password"
             required
             autoComplete="current-password"
-            className="font-mono text-sm bg-surface border-2 border-line/20 px-3 py-2.5
-              text-fg focus:border-brand focus:outline-none transition-colors"
+            className="field-input"
           />
         </label>
 

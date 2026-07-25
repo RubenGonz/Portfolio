@@ -75,7 +75,7 @@ function TierColumn({
         onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); submit(); } }}
         placeholder="Add…"
         className="font-mono text-xs bg-surface border border-dashed border-line/15 px-2 py-1.5
-          text-fg focus:border-brand/40 focus:outline-none transition-colors w-full"
+          text-fg focus:border-brand focus:outline-none transition-colors w-full"
       />
 
       {items.map((item) => (
@@ -86,7 +86,7 @@ function TierColumn({
             e.dataTransfer.setData("itemId", item.id);
             e.dataTransfer.setData("fromTier", tier);
           }}
-          className="flex items-center justify-between border border-line/10 bg-surface px-3 py-1.5 cursor-grab active:opacity-50 select-none"
+          className="flex items-center justify-between border-2 border-line/20 bg-surface px-3 py-1.5 cursor-grab active:opacity-50 select-none"
         >
           <span className="font-mono text-xs text-fg">{item.name}</span>
           <button

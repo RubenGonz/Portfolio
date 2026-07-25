@@ -19,7 +19,7 @@ export function LocaleTabs({ locales, render }: Props) {
   const [active, setActive] = useState(locales[0]);
 
   return (
-    <div className="flex flex-col gap-4 border border-line/10 p-4">
+    <div className="flex flex-col gap-4 border-2 border-line/20 p-4">
       <div className="flex gap-1">
         {locales.map((l) => (
           <button

@@ -55,14 +55,14 @@ export function ImagesEditor({ defaultValue = [] }: Props) {
             placeholder="Name (e.g. hero, dashboard, mobile)"
             value={pendingName}
             onChange={(e) => setPendingName(e.target.value)}
-            className="flex-1 bg-surface border border-line/10 px-3 py-2 font-mono text-xs text-fg placeholder:text-faint focus:outline-none focus:border-brand/50"
+            className="field-input flex-1 placeholder:text-faint"
           />
           <input
             type="text"
             placeholder="Alt text (accessibility)"
             value={pendingAlt}
             onChange={(e) => setPendingAlt(e.target.value)}
-            className="flex-1 bg-surface border border-line/10 px-3 py-2 font-mono text-xs text-fg placeholder:text-faint focus:outline-none focus:border-brand/50"
+            className="field-input flex-1 placeholder:text-faint"
           />
         </div>
         <label className={`flex items-center gap-3 border border-dashed border-line/20 px-4 py-3 cursor-pointer hover:border-brand/40 transition-colors ${uploading ? "opacity-50 pointer-events-none" : ""}`}>
@@ -82,7 +82,7 @@ export function ImagesEditor({ defaultValue = [] }: Props) {
       </div>
 
       {images.map((img, i) => (
-        <div key={i} className="flex items-start gap-2 border border-line/10 px-3 py-2">
+        <div key={i} className="flex items-start gap-2 border-2 border-line/20 px-3 py-2">
           <div className="flex-1 min-w-0 flex flex-col gap-0.5">
             <p className="font-mono text-xs text-fg">{img.name || <span className="text-faint">—</span>}</p>
             <p className="font-mono text-[11px] text-subtle truncate">{img.src}</p>

@@ -59,7 +59,7 @@ function Row({
   onDelete?: React.ReactNode;
 }) {
   return (
-    <div className="group flex border border-line/10 bg-surface hover:border-line/30 transition-colors">
+    <div className="group flex border-2 border-line/20 bg-surface hover:border-line/30 transition-colors">
       <Link href={href} className="flex-1 flex items-center gap-3 px-5 py-3 min-w-0 cursor-pointer">
         {left}
       </Link>
