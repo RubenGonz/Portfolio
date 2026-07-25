@@ -47,8 +47,10 @@ export default async function OGImage() {
           overflow: "hidden",
         }}
       >
-        {/* Hero particle wave — full-bleed background */}
-        <img src={waveUri} width={size.width} height={size.height} style={{ position: "absolute", top: 0, left: 0 }} />
+        {/* Hero particle wave — full-bleed background.
+            ImageResponse/satori renders raw <img>; next/image doesn't apply here. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={waveUri} alt="" width={size.width} height={size.height} style={{ position: "absolute", top: 0, left: 0 }} />
 
         {/* Readability scrim — darkens the centre so the mark reads over the wave */}
         <div
@@ -105,7 +107,8 @@ export default async function OGImage() {
           </div>
 
           {/* Brand name — RUBEN solid + GONZ outlined, baked to vector (like the hero) */}
-          <img src={nameUri} width={648} height={90} style={{ marginBottom: 26 }} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={nameUri} alt="" width={648} height={90} style={{ marginBottom: 26 }} />
 
           {/* Full name — the person behind the brand */}
           <div
