@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import NextLink from "next/link";
 import { Link } from "@/navigation";
@@ -20,6 +21,23 @@ interface Props {
 export const Sidebar = ({ open, setOpen, navLinks, available }: Props) => {
   const t = useTranslations("nav");
   const tc = useTranslations("common");
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<Element | null>(null);
+
+  // While open: move focus in, close on Escape, restore focus on close.
+  useEffect(() => {
+    if (!open) return;
+    openerRef.current = document.activeElement;
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      (openerRef.current as HTMLElement | null)?.focus?.();
+    };
+  }, [open, setOpen]);
 
   return (
     <>
@@ -35,6 +53,8 @@ export const Sidebar = ({ open, setOpen, navLinks, available }: Props) => {
         role="dialog"
         aria-modal="true"
         aria-label={tc("navigationMenu")}
+        /* inert removes the off-screen panel from tab order and the a11y tree */
+        inert={!open}
         className={`fixed right-0 top-0 h-screen w-72 bg-elevated z-20 border-l border-line/5
           transform transition-transform duration-300 ease-in-out flex flex-col
           ${open ? "translate-x-0" : "translate-x-full"}`}
@@ -47,6 +67,7 @@ export const Sidebar = ({ open, setOpen, navLinks, available }: Props) => {
             <span className="font-display font-bold uppercase text-base text-fg">rubengonz</span>
           </span>
           <button
+            ref={closeRef}
             onClick={() => setOpen(false)}
             aria-label={tc("closeMenu")}
             className="font-mono text-faint hover:text-fg transition-colors text-xs p-1 cursor-pointer"

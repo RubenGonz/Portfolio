@@ -27,6 +27,14 @@ export const Header = ({ available }: { available: AvailableContent }) => {
     <header className={`fixed h-14 w-full flex justify-between items-center px-6 z-50 text-fg transition-all duration-150 border-b-2
       ${scrolled ? "bg-bg/90 backdrop-blur-md border-line/15" : "bg-transparent border-transparent"}`}
     >
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-16 focus:z-50
+          focus:bg-brand focus:text-on-accent focus:px-3 focus:py-2 font-mono text-xs uppercase tracking-widest"
+      >
+        {tc("skipToContent")}
+      </a>
+
       <Link href="/" className="flex items-center gap-2 group cursor-pointer">
         <span className="font-display font-bold uppercase text-sm leading-none bg-brand text-on-accent px-1.5 py-1 group-hover:-translate-y-0.5 transition-transform">
           RG

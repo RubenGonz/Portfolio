@@ -41,7 +41,7 @@ export default async function ProjectPage({ params }: Props) {
   const next = all[currentIndex + 1] ?? null;
 
   return (
-    <main className="min-h-screen">
+    <main id="main-content" className="min-h-screen">
       <div className="relative border-b border-line/5 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 60% 50% at 70% 50%, var(--glow-soft) 0%, transparent 70%)" }} />
         <DotGrid />

@@ -39,7 +39,7 @@ export default async function Home() {
   const [timeline, stack, home] = await Promise.all([getTimeline(locale), getStack(), getHomeContent(locale)]);
 
   return (
-    <main>
+    <main id="main-content">
       <HeroSection hero={home.hero} cvUrl={home.cvUrl} />
       <TickerStrip text={home.tickerText} />
       <Divider />

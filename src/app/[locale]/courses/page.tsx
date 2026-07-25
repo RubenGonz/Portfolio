@@ -14,7 +14,7 @@ export default async function CoursesPage() {
   const courses = await getCourses(await getLocale());
 
   return (
-    <main className="min-h-screen px-6 md:px-16 pt-28 pb-16 max-w-5xl mx-auto">
+    <main id="main-content" className="min-h-screen px-6 md:px-16 pt-28 pb-16 max-w-5xl mx-auto">
       <BackLink label={t("back")} fallbackHref="/#courses" />
       <SectionHeader label={t("sectionLabel")} srTitle={t("sectionLabel")} />
       <CoursesListing courses={courses} />
