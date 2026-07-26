@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ReactNode } from "react";
 import { Sidebar } from "@/components/layout/Sidebar";
+import { navLinks } from "@/config/nav";
 
 jest.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
 jest.mock("@/navigation", () => ({
@@ -11,10 +12,6 @@ jest.mock("@/navigation", () => ({
 jest.mock("@/components/layout/ThemeSelector", () => ({ ThemeSelector: () => null }));
 jest.mock("@/components/layout/LocaleSwitcher", () => ({ LocaleSwitcher: () => null }));
 
-const navLinks = [
-  { key: "projects", href: "/projects" },
-  { key: "about", href: "/#about" },
-];
 const available = { available: true, label: "Available" };
 
 function setup(open: boolean) {
