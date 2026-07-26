@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { logout } from "@/actions/auth";
+import { Toaster } from "@/components/admin/Toast";
 
 export default async function ProtectedAdminLayout({
   children,
@@ -39,6 +40,7 @@ export default async function ProtectedAdminLayout({
       </header>
 
       <main className="px-6 md:px-10 pt-22 pb-8 max-w-5xl mx-auto">{children}</main>
+      <Toaster />
     </div>
   );
 }

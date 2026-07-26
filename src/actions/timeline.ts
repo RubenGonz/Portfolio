@@ -80,9 +80,13 @@ export async function updateTimelineEntry(id: string, _: unknown, fd: FormData):
   redirect("/admin");
 }
 
-export async function deleteTimelineEntry(id: string) {
+export async function deleteTimelineEntry(id: string): Promise<string | undefined> {
   await requireAdmin();
-  await prisma.timelineEntry.delete({ where: { id } });
+  try {
+    await prisma.timelineEntry.delete({ where: { id } });
+  } catch {
+    return "Couldn't delete this entry.";
+  }
   revalidate();
 }
 

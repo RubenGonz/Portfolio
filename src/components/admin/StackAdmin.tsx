@@ -3,6 +3,7 @@
 import { useState, useRef } from "react";
 import { addStackItem, deleteStackItem, moveStackItem } from "@/actions/stack";
 import { useRouter } from "next/navigation";
+import { toast } from "./Toast";
 import type { StackCategory, StackItemWithId } from "@/types";
 
 const TIERS = [
@@ -109,8 +110,9 @@ export function StackAdmin({ categories }: { categories: StackCategory[] }) {
   async function handleDelete(id: string) {
     if (!confirm("Delete this item? This cannot be undone.")) return;
     setData(data.map((cat) => ({ ...cat, items: cat.items.filter((i) => i.id !== id) })));
-    await deleteStackItem(id);
-    router.refresh();
+    const error = await deleteStackItem(id);
+    if (error) toast(error);
+    router.refresh(); // reverts the optimistic removal if the delete failed
   }
 
   async function handleAdd(category: string, tier: string, name: string) {
