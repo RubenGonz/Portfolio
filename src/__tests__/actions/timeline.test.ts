@@ -48,12 +48,12 @@ const valid = { year: "2025", title_en: "Joined company", paragraphs_en: "First 
 describe("createTimelineEntry", () => {
   it("returns error when year is missing", async () => {
     const result = await createTimelineEntry(undefined, fd({ ...valid, year: "" }));
-    expect(result).toBe("Year and title are required.");
+    expect(result).toBe("Year is required.");
   });
 
   it("returns error when title is missing", async () => {
     const result = await createTimelineEntry(undefined, fd({ ...valid, title_en: "" }));
-    expect(result).toBe("Year and title are required.");
+    expect(result).toBe("Title is required.");
   });
 
   it("redirects on success", async () => {
@@ -65,7 +65,7 @@ describe("createTimelineEntry", () => {
 describe("updateTimelineEntry", () => {
   it("returns error when title is missing", async () => {
     const result = await updateTimelineEntry("id-1", undefined, fd({ ...valid, title_en: "" }));
-    expect(result).toBe("Year and title are required.");
+    expect(result).toBe("Title is required.");
   });
 
   it("redirects on success", async () => {

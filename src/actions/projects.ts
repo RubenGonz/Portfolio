@@ -1,6 +1,7 @@
 "use server";
 import { requireAdmin } from "@/lib/auth-guard";
 
+import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { del } from "@vercel/blob";
@@ -9,6 +10,16 @@ import { DEFAULT_LOCALE, LOCALES } from "@/data/locale";
 import { formReader, filledLocales } from "@/lib/form";
 
 const BLOB_HOST = "blob.vercel-storage.com";
+
+/** Write-time validation for the language-neutral fields + the default-locale title. */
+const projectInput = z.object({
+  slug: z.string().trim().min(1, "Slug is required.").regex(/^[a-z0-9-]+$/, "Slug: lowercase letters, numbers and dashes only."),
+  title: z.string().trim().min(1, "Title is required."),
+  status: z.enum(["live", "in-progress", "archived"]),
+  year: z.number().int().min(2000).max(2100),
+  url: z.url("Project URL must be a valid URL.").nullable(),
+  repoUrl: z.url("Repo URL must be a valid URL.").nullable(),
+});
 
 async function deleteBlobImages(projectId: string) {
   const images = await prisma.projectImage.findMany({ where: { projectId }, select: { src: true } });
@@ -70,7 +81,8 @@ function revalidate(slug?: string) {
 export async function createProject(_: unknown, fd: FormData): Promise<string | undefined> {
   await requireAdmin();
   const { neutral, translations, images } = parseForm(fd);
-  if (!neutral.slug || !translations[DEFAULT_LOCALE].title) return "Slug and title are required.";
+  const check = projectInput.safeParse({ ...neutral, title: translations[DEFAULT_LOCALE].title });
+  if (!check.success) return check.error.issues[0].message;
   try {
     await prisma.project.create({
       data: {
@@ -93,7 +105,8 @@ export async function createProject(_: unknown, fd: FormData): Promise<string | 
 export async function updateProject(slug: string, _: unknown, fd: FormData): Promise<string | undefined> {
   await requireAdmin();
   const { neutral, translations, images } = parseForm(fd);
-  if (!translations[DEFAULT_LOCALE].title) return "Title is required.";
+  const check = projectInput.safeParse({ ...neutral, title: translations[DEFAULT_LOCALE].title });
+  if (!check.success) return check.error.issues[0].message;
   try {
     const project = await prisma.project.findUnique({ where: { slug }, select: { id: true } });
     if (!project) return "Project not found.";

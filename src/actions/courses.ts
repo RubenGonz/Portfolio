@@ -1,12 +1,25 @@
 "use server";
 import { requireAdmin } from "@/lib/auth-guard";
 
+import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { DEFAULT_LOCALE, LOCALES } from "@/data/locale";
 import { formReader, filledLocales } from "@/lib/form";
+
+/** Write-time validation for the language-neutral fields + the default-locale title. */
+const courseInput = z.object({
+  slug: z.string().trim().min(1, "Slug is required.").regex(/^[a-z0-9-]+$/, "Slug: lowercase letters, numbers and dashes only."),
+  title: z.string().trim().min(1, "Title is required."),
+  platform: z.string().trim().min(1, "Platform is required."),
+  status: z.enum(["completed", "in-progress", "not-started"]),
+  year: z.number().int().min(2000).max(2100),
+  certificateUrl: z.url("Certificate URL must be a valid URL.").nullable(),
+  repoUrl: z.url("Repo URL must be a valid URL.").nullable(),
+  demoUrl: z.url("Demo URL must be a valid URL.").nullable(),
+});
 
 type CourseTranslationData = {
   title: string;
@@ -55,7 +68,8 @@ function revalidate(slug?: string) {
 export async function createCourse(_: unknown, fd: FormData): Promise<string | undefined> {
   await requireAdmin();
   const { neutral, translations } = parseForm(fd);
-  if (!neutral.slug || !translations[DEFAULT_LOCALE].title) return "Slug and title are required.";
+  const check = courseInput.safeParse({ ...neutral, title: translations[DEFAULT_LOCALE].title });
+  if (!check.success) return check.error.issues[0].message;
   try {
     await prisma.course.create({
       data: {
@@ -77,7 +91,8 @@ export async function createCourse(_: unknown, fd: FormData): Promise<string | u
 export async function updateCourse(slug: string, _: unknown, fd: FormData): Promise<string | undefined> {
   await requireAdmin();
   const { neutral, translations } = parseForm(fd);
-  if (!translations[DEFAULT_LOCALE].title) return "Title is required.";
+  const check = courseInput.safeParse({ ...neutral, title: translations[DEFAULT_LOCALE].title });
+  if (!check.success) return check.error.issues[0].message;
   try {
     const course = await prisma.course.findUnique({ where: { slug }, select: { id: true } });
     if (!course) return "Course not found.";

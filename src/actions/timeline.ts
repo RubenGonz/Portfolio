@@ -1,11 +1,18 @@
 "use server";
 import { requireAdmin } from "@/lib/auth-guard";
 
+import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { DEFAULT_LOCALE, LOCALES } from "@/data/locale";
 import { formReader, filledLocales } from "@/lib/form";
+
+/** Write-time validation. `year` is a free-form label here (e.g. "2022 — 2023"). */
+const timelineInput = z.object({
+  year: z.string().trim().min(1, "Year is required."),
+  title: z.string().trim().min(1, "Title is required."),
+});
 
 type TimelineTranslationData = {
   title: string;
@@ -41,7 +48,8 @@ function revalidate() {
 export async function createTimelineEntry(_: unknown, fd: FormData): Promise<string | undefined> {
   await requireAdmin();
   const { year, translations } = parseForm(fd);
-  if (!translations[DEFAULT_LOCALE].title || !year) return "Year and title are required.";
+  const check = timelineInput.safeParse({ year, title: translations[DEFAULT_LOCALE].title });
+  if (!check.success) return check.error.issues[0].message;
   const count = await prisma.timelineEntry.count();
   await prisma.timelineEntry.create({
     data: {
@@ -60,7 +68,8 @@ export async function createTimelineEntry(_: unknown, fd: FormData): Promise<str
 export async function updateTimelineEntry(id: string, _: unknown, fd: FormData): Promise<string | undefined> {
   await requireAdmin();
   const { year, translations } = parseForm(fd);
-  if (!translations[DEFAULT_LOCALE].title || !year) return "Year and title are required.";
+  const check = timelineInput.safeParse({ year, title: translations[DEFAULT_LOCALE].title });
+  if (!check.success) return check.error.issues[0].message;
   const current = fd.get("current") === "on";
   const filled = filledLocales(translations);
   await prisma.$transaction([
