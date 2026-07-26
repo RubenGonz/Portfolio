@@ -41,7 +41,7 @@ export const ProjectsListing = ({ projects }: Props) => {
       />
 
       {filtered.length === 0 ? (
-        <p className="font-inputmono text-subtle text-sm">{t("noMatch")}</p>
+        <p className="font-mono text-subtle text-sm">{t("noMatch")}</p>
       ) : (
         <div className="flex flex-col gap-4 md:gap-6">
           {filtered.map((project) => (

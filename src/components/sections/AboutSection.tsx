@@ -11,7 +11,7 @@ const FADE_MS = 250;
 const entryClasses = (isSelected: boolean, isCurrent: boolean) => ({
   dot: isSelected
     ? isCurrent
-      ? "w-[9px] h-[9px] bg-linear-to-br from-brand-sec to-brand border-transparent shadow-[0_0_10px_rgba(183,153,255,0.5)]"
+      ? "w-[9px] h-[9px] bg-brand border-transparent shadow-[0_0_10px_var(--glow)]"
       : "w-[9px] h-[9px] bg-surface border-brand shadow-[0_0_8px_rgba(183,153,255,0.3)]"
     : "w-[7px] h-[7px] bg-surface border-line/10 group-hover:border-line/30",
   year: isSelected
@@ -69,14 +69,14 @@ export const AboutSection = ({ items }: { items: TimelineEntry[] }) => {
           style={{ opacity: fading ? 0 : 1 }}
         >
           {activeItem.paragraphs.map((para, i) => (
-            <p key={i} className="font-inputmono text-muted text-xs md:text-sm leading-relaxed">
+            <p key={i} className="font-mono text-muted text-xs md:text-sm leading-relaxed">
               {para}
             </p>
           ))}
         </div>
 
         <div className="order-1 md:order-2">
-          <p className="font-inputmono text-[11px] text-subtle mb-4 md:hidden">
+          <p className="font-mono text-[11px] text-subtle mb-4 md:hidden">
             {t("tapToExplore")}
           </p>
 
@@ -95,17 +95,17 @@ export const AboutSection = ({ items }: { items: TimelineEntry[] }) => {
                   className="relative text-left group"
                 >
                   <div className={`absolute -left-7 top-[5px] -translate-x-1/2 rounded-full border transition-all duration-200 ${c.dot}`} />
-                  <p className={`font-inputmono text-[11px] tracking-widest mb-0.5 transition-colors duration-150 ${c.year}`}>
+                  <p className={`font-mono text-[11px] tracking-widest mb-0.5 transition-colors duration-150 ${c.year}`}>
                     {item.year}
                   </p>
-                  <p className={`font-inputmono text-xs transition-colors duration-150 ${c.title}`}>
+                  <p className={`font-mono text-xs transition-colors duration-150 ${c.title}`}>
                     {item.title}
                     {isSelected && isCurrent && (
                       <span className="text-brand animate-[blink_1.1s_step-end_infinite]"> ▌</span>
                     )}
                   </p>
                   {item.subtitle && (
-                    <p className="font-inputmono text-[11px] mt-0.5 text-subtle">{item.subtitle}</p>
+                    <p className="font-mono text-[11px] mt-0.5 text-subtle">{item.subtitle}</p>
                   )}
                 </button>
               );

@@ -1,69 +1,88 @@
 import { getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui";
-import { DotGrid } from "@/components/common";
 import { siteConfig } from "@/config/site";
+import { HeroCanvas } from "./HeroCanvas";
 import type { HeroContent } from "@/types";
 
 export const HeroSection = async ({ hero, cvUrl }: { hero: HeroContent; cvUrl?: string }) => {
   const t = await getTranslations("hero");
+  const titleLines = hero.title.split("\n");
 
   return (
     <div className="relative min-h-screen overflow-x-clip">
-      <DotGrid />
+      <HeroCanvas />
+
+      {/* Readability scrim — fades the particle field toward the content edge */}
       <div
-        className="absolute pointer-events-none"
-        style={{
-          top: "-10%",
-          right: "0",
-          width: "500px",
-          height: "500px",
-          background: "radial-gradient(circle, var(--glow) 0%, transparent 65%)",
-        }}
+        className="absolute inset-x-0 bottom-0 h-2/3 pointer-events-none"
+        style={{ background: "linear-gradient(to top, var(--bg) 12%, transparent)" }}
       />
 
-      <section className="relative flex flex-col justify-center min-h-screen px-6 md:px-16 max-w-5xl mx-auto">
-        <div
-          className="absolute right-0 top-1/2 -translate-y-1/2 font-n27 font-bold italic select-none pointer-events-none hidden md:block"
-          style={{
-            fontSize: "320px",
-            lineHeight: 1,
-            background: "linear-gradient(180deg, var(--ghost-from), var(--ghost-to))",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-          }}
+      {/* Corner metadata */}
+      <div
+        className="hero-rise absolute top-20 left-6 md:left-16 font-mono text-[10px] tracking-[0.2em] uppercase text-subtle"
+        style={{ ["--d" as string]: "0.5s" }}
+        aria-hidden="true"
+      >
+        [ 01 — PORTFOLIO / 2026 ]
+      </div>
+      <div
+        className="hero-rise absolute top-20 right-6 md:right-16 text-right font-mono text-[10px] tracking-[0.2em] uppercase text-subtle hidden sm:block"
+        style={{ ["--d" as string]: "0.6s" }}
+        aria-hidden="true"
+      >
+        38.2699° N — 0.6983° W
+        <br />
+        ELCHE · ES
+      </div>
+
+      {/* Content anchored to the bottom of the viewport.
+         Hierarchy: role as a small label, the RUBENGONZ brand as a moderate
+         protagonist, the full name right under it, and a description that
+         keeps real presence instead of being crushed by a giant title. */}
+      <section className="relative z-10 flex flex-col justify-end min-h-screen px-6 md:px-16 pb-14 md:pb-20 pt-32">
+        <p
+          className="hero-rise font-mono font-bold bg-brand text-on-accent w-fit text-[10px] md:text-[11px] tracking-[0.25em] uppercase px-2.5 py-1 mb-5"
+          style={{ ["--d" as string]: "0s" }}
         >
-          {"{ }"}
-        </div>
+          {titleLines.join(" ")}
+        </p>
 
-        <div className="relative z-10 max-w-2xl pt-14">
-          <div className="flex items-center gap-2 mb-4 md:mb-5 font-inputmono overflow-hidden" aria-hidden="true">
-            <span className="text-subtle text-xs shrink-0">~/portfolio</span>
-            <span className="text-subtle text-xs shrink-0">$</span>
-            <span className="text-fg text-xs italic truncate">Rubén González Rodríguez</span>
-            <span className="text-brand text-xs shrink-0 animate-[blink_1.1s_step-end_infinite]">▌</span>
-          </div>
+        <h1
+          className="hero-rise font-display font-bold uppercase leading-[0.9] tracking-tight text-fg mb-3
+            text-[clamp(2.5rem,7vw,5.25rem)]"
+          style={{ ["--d" as string]: "0.08s" }}
+        >
+          <span>ruben</span>
+          <span style={{ color: "transparent", WebkitTextStroke: "2px var(--fg)" }}>gonz</span>
+        </h1>
 
-          <h1 className="font-n27 font-bold italic text-fg leading-[0.92] tracking-tight mb-4 md:mb-5
-            text-[clamp(2.75rem,10vw,5.5rem)]">
-            {hero.title.split("\n").map((line, i, arr) => (
-              <span key={i}>{line}{i < arr.length - 1 && <br />}</span>
-            ))}
-          </h1>
+        <p
+          className="hero-rise font-mono font-bold text-muted text-sm md:text-lg tracking-wide mb-8 md:mb-10"
+          style={{ ["--d" as string]: "0.12s" }}
+        >
+          Rubén González Rodríguez
+        </p>
 
-          {hero.tagline && (
-            <div className="flex items-center gap-3 mb-4 md:mb-5">
-              <div className="w-5 h-px bg-linear-to-r from-brand-sec to-brand shrink-0" />
-              <p className="font-inputmono text-muted text-[11px] md:text-xs tracking-wider md:tracking-widest leading-relaxed">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
+          <div
+            className="hero-rise max-w-lg border-2 border-line/25 bg-bg/75 backdrop-blur-sm p-5 md:p-6"
+            style={{ ["--d" as string]: "0.16s" }}
+          >
+            {hero.tagline && (
+              <p className="font-mono font-bold text-brand text-[10px] md:text-[11px] tracking-[0.2em] uppercase mb-3">
                 {hero.tagline}
               </p>
-            </div>
-          )}
+            )}
+            <p className="font-mono text-muted text-sm md:text-base leading-relaxed">
+              {hero.description}
+            </p>
+          </div>
 
-          <p className="font-inputmono text-muted text-xs md:text-sm leading-relaxed max-w-lg mb-8 md:mb-9">
-            {hero.description}
-          </p>
-
-          <div className="flex flex-col xs:flex-row flex-wrap gap-3">
+          <div
+            className="hero-rise flex flex-col xs:flex-row flex-wrap gap-4 shrink-0"
+            style={{ ["--d" as string]: "0.24s" }}
+          >
             <Button href="#projects" variant="primary">{t("seeProjects")}</Button>
             {cvUrl && <Button href="/cv" variant="outline">{t("viewCv")}</Button>}
             <Button href={siteConfig.social.github.url} external variant="ghost">{t("github")}</Button>

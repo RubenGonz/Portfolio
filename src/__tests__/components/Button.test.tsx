@@ -26,6 +26,6 @@ describe("Button", () => {
 
   it("applies primary variant by default", () => {
     render(<Button>Primary</Button>);
-    expect(screen.getByRole("button")).toHaveClass("bg-linear-to-r");
+    expect(screen.getByRole("button")).toHaveClass("bg-fg");
   });
 });

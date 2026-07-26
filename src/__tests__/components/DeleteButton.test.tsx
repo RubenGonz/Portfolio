@@ -1,11 +1,13 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { DeleteButton } from "@/components/admin/DeleteButton";
+import { toast } from "@/components/admin/Toast";
 
 const mockPush = jest.fn();
 jest.mock("next/navigation", () => ({
   useRouter: () => ({ refresh: mockPush }),
 }));
+jest.mock("@/components/admin/Toast", () => ({ toast: jest.fn() }));
 
 describe("DeleteButton", () => {
   beforeEach(() => {
@@ -37,5 +39,21 @@ describe("DeleteButton", () => {
     render(<DeleteButton action={action} />);
     await userEvent.click(screen.getByRole("button"));
     expect(action).not.toHaveBeenCalled();
+  });
+
+  it("refreshes on success", async () => {
+    const action = jest.fn().mockResolvedValue(undefined);
+    render(<DeleteButton action={action} />);
+    await userEvent.click(screen.getByRole("button"));
+    expect(mockPush).toHaveBeenCalled();
+    expect(toast).not.toHaveBeenCalled();
+  });
+
+  it("toasts the error and skips refresh when the action fails", async () => {
+    const action = jest.fn().mockResolvedValue("Couldn't delete this item.");
+    render(<DeleteButton action={action} />);
+    await userEvent.click(screen.getByRole("button"));
+    expect(toast).toHaveBeenCalledWith("Couldn't delete this item.");
+    expect(mockPush).not.toHaveBeenCalled();
   });
 });

@@ -10,7 +10,7 @@ export function DotGrid({
       className={className}
       aria-hidden="true"
       style={{
-        backgroundImage: "radial-gradient(var(--grid-dot) 1px, transparent 1px)",
+        backgroundImage: "radial-gradient(var(--grid-dot) 1.5px, transparent 1.5px)",
         backgroundSize: "28px 28px",
       }}
     />

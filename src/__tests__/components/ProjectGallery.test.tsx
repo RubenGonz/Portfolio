@@ -72,4 +72,14 @@ describe("ProjectGallery", () => {
     await userEvent.keyboard("{ArrowLeft}");
     expect(screen.getByText("3 / 3")).toBeInTheDocument();
   });
+
+  it("traps Tab focus within the lightbox", async () => {
+    render(<ProjectGallery images={images} />);
+    await userEvent.click(screen.getByLabelText("Expand image"));
+    // The close button is the first focusable and receives focus on open.
+    expect(screen.getByText("✕ Close")).toHaveFocus();
+    // Shift+Tab from the first element wraps to the last (Next image).
+    await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
+    expect(screen.getByLabelText("Next image")).toHaveFocus();
+  });
 });

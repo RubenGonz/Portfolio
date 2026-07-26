@@ -3,12 +3,19 @@ import type { ReactNode } from "react";
 type Variant = "primary" | "outline" | "ghost";
 
 const base =
-  "font-inputmono text-xs px-5 py-3 tracking-wide inline-flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed";
+  "font-mono text-xs font-bold uppercase tracking-widest px-6 py-3.5 inline-flex items-center justify-center gap-2 cursor-pointer select-none transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed";
 
+/* Brutalist variants — flat blocks, flood hovers, zero radius. */
 const variants: Record<Variant, string> = {
-  primary: "font-bold bg-linear-to-r from-brand-sec to-brand text-on-accent hover:opacity-90 transition-opacity",
-  outline: "border border-line/30 text-muted hover:border-brand/50 hover:text-fg transition-colors shadow-raised",
-  ghost: "border border-line/16 text-subtle hover:border-brand/40 hover:text-fg transition-colors",
+  primary:
+    "bg-fg text-bg border-2 border-fg " +
+    "hover:bg-brand hover:border-brand hover:text-on-accent",
+  outline:
+    "border-2 border-fg text-fg bg-transparent " +
+    "hover:bg-fg hover:text-bg",
+  ghost:
+    "border-2 border-line/25 text-muted " +
+    "hover:border-brand hover:text-brand",
 };
 
 interface Props {

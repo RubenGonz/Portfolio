@@ -32,9 +32,9 @@ export const StackSection = async ({ categories }: { categories: StackCategory[]
               <div className="mb-4">
                 <div className="flex items-center gap-2 mb-1.5">
                   <div className="w-3 h-px bg-linear-to-r from-brand-sec to-brand" />
-                  <span className="font-n27 font-bold italic text-fg text-sm tracking-wide">{label}</span>
+                  <span className="font-display font-bold uppercase text-fg text-sm tracking-wide">{label}</span>
                 </div>
-                <p className="font-inputmono text-[11px] text-muted pl-5">
+                <p className="font-mono text-[11px] text-muted pl-5">
                   {t(`categories.${label}`)}
                 </p>
               </div>
@@ -43,7 +43,7 @@ export const StackSection = async ({ categories }: { categories: StackCategory[]
                 {items.map(({ name, tier }) => (
                   <span
                     key={name}
-                    className={`font-inputmono border flex items-center gap-1.5 ${tierClass[tier]}`}
+                    className={`font-mono border flex items-center gap-1.5 ${tierClass[tier]}`}
                   >
                     <span className={`w-1 h-1 rounded-full shrink-0 ${tierDot[tier]}`} />
                     {name}

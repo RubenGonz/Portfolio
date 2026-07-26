@@ -24,9 +24,14 @@ export async function moveStackItem(id: string, tier: string) {
   revalidate();
 }
 
-export async function deleteStackItem(id: string) {
+export async function deleteStackItem(id: string): Promise<string | undefined> {
   await requireAdmin();
-  await prisma.stackItem.delete({ where: { id } });
+  try {
+    await prisma.stackItem.delete({ where: { id } });
+  } catch (e) {
+    console.error(e);
+    return "Couldn't delete this item.";
+  }
   revalidate();
 }
 

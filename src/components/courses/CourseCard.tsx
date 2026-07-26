@@ -17,26 +17,26 @@ export const CourseCard = ({ course, headingLevel = 3 }: Props) => {
         hover:border-brand/30 hover:bg-line/2 transition-all duration-200"
     >
       <div className="flex md:flex-col gap-3 md:gap-2 items-start">
-        <span className="font-inputmono text-[11px] text-brand tracking-widest uppercase">
+        <span className="font-mono text-[11px] text-brand tracking-widest uppercase">
           {course.platform}
         </span>
-        <span className="font-inputmono text-[11px] text-subtle tracking-widest">
+        <span className="font-mono text-[11px] text-subtle tracking-widest">
           {course.year}
         </span>
         <StatusBadge status={course.status} />
       </div>
 
       <div>
-        <Title className="font-n27 font-bold italic text-fg text-lg md:text-xl leading-tight mb-2
+        <Title className="font-display font-bold uppercase text-fg text-lg md:text-xl leading-tight mb-2
           group-hover:text-brand transition-colors duration-200">
           {course.title}
         </Title>
-        <p className="font-inputmono text-muted text-xs leading-relaxed line-clamp-2">
+        <p className="font-mono text-muted text-xs leading-relaxed line-clamp-2">
           {course.shortDescription}
         </p>
       </div>
 
-      <span className="hidden md:block font-inputmono text-faint group-hover:text-brand transition-colors duration-200 text-sm">
+      <span className="hidden md:block font-mono text-faint group-hover:text-brand transition-colors duration-200 text-sm">
         →
       </span>
     </Link>

@@ -4,6 +4,6 @@ export const GhostNumber = ({ children }: { children: string }) => (
   <span
     aria-hidden="true"
     data-n={children}
-    className="ghost-number absolute -top-2 right-0 font-n27 font-bold italic text-[60px] md:text-[80px] leading-none select-none pointer-events-none"
+    className="ghost-number absolute -top-2 right-0 font-display font-bold uppercase text-[60px] md:text-[80px] leading-none select-none pointer-events-none"
   />
 );
