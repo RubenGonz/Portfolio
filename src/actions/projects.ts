@@ -128,11 +128,15 @@ export async function updateProject(slug: string, _: unknown, fd: FormData): Pro
   redirect("/admin");
 }
 
-export async function deleteProject(slug: string) {
+export async function deleteProject(slug: string): Promise<string | undefined> {
   await requireAdmin();
-  const project = await prisma.project.findUnique({ where: { slug }, select: { id: true } });
-  if (project) await deleteBlobImages(project.id);
-  await prisma.project.delete({ where: { slug } });
+  try {
+    const project = await prisma.project.findUnique({ where: { slug }, select: { id: true } });
+    if (project) await deleteBlobImages(project.id);
+    await prisma.project.delete({ where: { slug } });
+  } catch {
+    return "Couldn't delete this project.";
+  }
   revalidate();
 }
 

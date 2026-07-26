@@ -102,9 +102,13 @@ export async function updateCourse(slug: string, _: unknown, fd: FormData): Prom
   redirect("/admin");
 }
 
-export async function deleteCourse(slug: string) {
+export async function deleteCourse(slug: string): Promise<string | undefined> {
   await requireAdmin();
-  await prisma.course.delete({ where: { slug } });
+  try {
+    await prisma.course.delete({ where: { slug } });
+  } catch {
+    return "Couldn't delete this course.";
+  }
   revalidate();
 }
 
