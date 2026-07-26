@@ -54,12 +54,12 @@ const valid = {
 describe("createCourse", () => {
   it("returns error when slug is missing", async () => {
     const result = await createCourse(undefined, fd({ ...valid, slug: "" }));
-    expect(result).toBe("Slug and title are required.");
+    expect(result).toBe("Slug is required.");
   });
 
   it("returns error when title is missing", async () => {
     const result = await createCourse(undefined, fd({ ...valid, title_en: "" }));
-    expect(result).toBe("Slug and title are required.");
+    expect(result).toBe("Title is required.");
   });
 
   it("redirects on success", async () => {

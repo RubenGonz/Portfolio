@@ -64,9 +64,14 @@ export const Header = ({ available }: { available: AvailableContent }) => {
           <ThemeSelector />
           <NextLink
             href="/admin"
-            className="font-mono text-xs tracking-widest uppercase text-muted hover:text-fg transition-colors cursor-pointer"
+            aria-label={t("admin")}
+            className="text-muted hover:text-fg transition-colors cursor-pointer flex items-center"
           >
-            {t("admin")}
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="10" r="3" />
+              <path d="M6.168 18.849a4 4 0 0 1 3.832 -2.849h4a4 4 0 0 1 3.834 2.855" />
+            </svg>
           </NextLink>
         </div>
 
