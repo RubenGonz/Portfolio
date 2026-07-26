@@ -16,7 +16,8 @@
     "lang": "Idioma",
     "switchToLight": "Cambiar a modo claro",
     "switchToDark": "Cambiar a modo oscuro",
-    "skipToContent": "Saltar al contenido"
+    "skipToContent": "Saltar al contenido",
+    "switchLanguage": "Cambiar idioma"
   },
   "hero": {
     "seeProjects": "Ver proyectos →",

@@ -16,7 +16,8 @@
     "lang": "Lang",
     "switchToLight": "Switch to light mode",
     "switchToDark": "Switch to dark mode",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "switchLanguage": "Change language"
   },
   "hero": {
     "seeProjects": "See projects →",
