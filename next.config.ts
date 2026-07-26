@@ -22,6 +22,8 @@ const csp = [
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://va.vercel-scripts.com`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://*.public.blob.vercel-storage.com",
+  // The /cv page embeds the CV PDF (stored in Vercel Blob) in an <iframe>.
+  "frame-src 'self' https://*.public.blob.vercel-storage.com",
   "font-src 'self'",
   `connect-src 'self' https://*.vercel-insights.com https://va.vercel-scripts.com${isDev ? " ws:" : ""}`,
   "manifest-src 'self'",
