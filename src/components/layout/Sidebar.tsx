@@ -111,9 +111,14 @@ export const Sidebar = ({ open, setOpen, navLinks, available }: Props) => {
           <NextLink
             href="/admin"
             onClick={() => setOpen(false)}
-            className="font-mono text-[10px] tracking-widest uppercase text-faint hover:text-subtle transition-colors mt-4 block cursor-pointer"
+            className="font-mono text-[10px] tracking-widest uppercase text-faint hover:text-subtle transition-colors mt-4 flex items-center gap-1.5 cursor-pointer"
           >
-            ⚙ {t("admin")}
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="10" r="3" />
+              <path d="M6.168 18.849a4 4 0 0 1 3.832 -2.849h4a4 4 0 0 1 3.834 2.855" />
+            </svg>
+            {t("admin")}
           </NextLink>
         </div>
       </div>
