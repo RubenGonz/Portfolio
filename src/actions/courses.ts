@@ -66,7 +66,8 @@ export async function createCourse(_: unknown, fd: FormData): Promise<string | u
         },
       },
     });
-  } catch {
+  } catch (e) {
+    console.error(e);
     return "Slug already exists or DB error.";
   }
   revalidate();
@@ -95,7 +96,8 @@ export async function updateCourse(slug: string, _: unknown, fd: FormData): Prom
         }),
       ),
     ]);
-  } catch {
+  } catch (e) {
+    console.error(e);
     return "DB error.";
   }
   revalidate(slug);
@@ -106,7 +108,8 @@ export async function deleteCourse(slug: string): Promise<string | undefined> {
   await requireAdmin();
   try {
     await prisma.course.delete({ where: { slug } });
-  } catch {
+  } catch (e) {
+    console.error(e);
     return "Couldn't delete this course.";
   }
   revalidate();

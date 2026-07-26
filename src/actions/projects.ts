@@ -82,7 +82,8 @@ export async function createProject(_: unknown, fd: FormData): Promise<string | 
         },
       },
     });
-  } catch {
+  } catch (e) {
+    console.error(e);
     return "Slug already exists or DB error.";
   }
   revalidate();
@@ -121,7 +122,8 @@ export async function updateProject(slug: string, _: unknown, fd: FormData): Pro
         }),
       ),
     ]);
-  } catch {
+  } catch (e) {
+    console.error(e);
     return "DB error.";
   }
   revalidate(slug);
@@ -134,7 +136,8 @@ export async function deleteProject(slug: string): Promise<string | undefined> {
     const project = await prisma.project.findUnique({ where: { slug }, select: { id: true } });
     if (project) await deleteBlobImages(project.id);
     await prisma.project.delete({ where: { slug } });
-  } catch {
+  } catch (e) {
+    console.error(e);
     return "Couldn't delete this project.";
   }
   revalidate();

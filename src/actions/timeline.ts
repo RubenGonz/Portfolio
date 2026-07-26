@@ -84,7 +84,8 @@ export async function deleteTimelineEntry(id: string): Promise<string | undefine
   await requireAdmin();
   try {
     await prisma.timelineEntry.delete({ where: { id } });
-  } catch {
+  } catch (e) {
+    console.error(e);
     return "Couldn't delete this entry.";
   }
   revalidate();
