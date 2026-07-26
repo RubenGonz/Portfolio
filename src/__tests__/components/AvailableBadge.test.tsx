@@ -14,6 +14,6 @@ describe("AvailableBadge", () => {
 
   it("applies bordered class when bordered prop is set", () => {
     const { container } = render(<AvailableBadge label="Available" bordered />);
-    expect(container.firstChild).toHaveClass("border");
+    expect(container.firstChild).toHaveClass("border-2");
   });
 });

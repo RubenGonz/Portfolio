@@ -21,16 +21,16 @@ function SectionTitle({
 }) {
   return (
     <div className="flex items-center justify-between mb-4">
-      <h2 className="font-n27 font-bold italic text-xl text-fg">
+      <h2 className="font-display font-bold uppercase text-xl text-fg">
         {title}
         {count !== undefined && (
-          <span className="font-inputmono text-sm font-normal not-italic text-subtle ml-3">{count}</span>
+          <span className="font-mono text-sm font-normal not-italic text-subtle ml-3">{count}</span>
         )}
       </h2>
       {actionHref && actionLabel && (
         <Link
           href={actionHref}
-          className="font-inputmono text-[11px] tracking-widest uppercase transition-colors border border-brand/30 text-brand px-4 py-2 hover:bg-brand/5 cursor-pointer"
+          className="font-mono text-[11px] tracking-widest uppercase transition-colors border border-brand/30 text-brand px-4 py-2 hover:bg-brand/5 cursor-pointer"
         >
           {actionLabel}
         </Link>
@@ -42,8 +42,8 @@ function SectionTitle({
 function RowTitle({ main, sub }: { main: string; sub?: string }) {
   return (
     <>
-      <p className="font-inputmono text-sm text-fg group-hover:text-fg transition-colors">{main}</p>
-      {sub && <p className="font-inputmono text-[10px] text-subtle">{sub}</p>}
+      <p className="font-mono text-sm text-fg group-hover:text-fg transition-colors">{main}</p>
+      {sub && <p className="font-mono text-[10px] text-subtle">{sub}</p>}
     </>
   );
 }
@@ -59,7 +59,7 @@ function Row({
   onDelete?: React.ReactNode;
 }) {
   return (
-    <div className="group flex border border-line/10 bg-surface hover:border-line/30 transition-colors">
+    <div className="group flex border-2 border-line/20 bg-surface hover:border-line/30 transition-colors">
       <Link href={href} className="flex-1 flex items-center gap-3 px-5 py-3 min-w-0 cursor-pointer">
         {left}
       </Link>
@@ -109,7 +109,7 @@ export default async function AdminDashboard() {
       {/* Projects */}
       <section>
         <SectionTitle title="Projects" count={projects.length} actionHref="/admin/projects/new" actionLabel="+ New" />
-        <p className="font-inputmono text-[10px] text-subtle mb-3">★ marks featured — max 2, appear first on home</p>
+        <p className="font-mono text-[10px] text-subtle mb-3">★ marks featured — max 2, appear first on home</p>
         <div className="flex flex-col gap-1.5">
           {projects.map((p) => (
             <Row
@@ -124,21 +124,21 @@ export default async function AdminDashboard() {
               onDelete={<DeleteButton action={deleteProject.bind(null, p.slug)} label="Delete" />}
             />
           ))}
-          {projects.length === 0 && <p className="font-inputmono text-sm text-subtle">No projects yet.</p>}
+          {projects.length === 0 && <p className="font-mono text-sm text-subtle">No projects yet.</p>}
         </div>
       </section>
 
       {/* Timeline */}
       <section>
         <SectionTitle title="Timeline" count={timeline.length} actionHref="/admin/timeline/new" actionLabel="+ New" />
-        <p className="font-inputmono text-[10px] text-subtle mb-3">Drag to reorder · &quot;now&quot; marks current entries</p>
+        <p className="font-mono text-[10px] text-subtle mb-3">Drag to reorder · &quot;now&quot; marks current entries</p>
         <TimelineList entries={timeline} />
       </section>
 
       {/* Courses */}
       <section>
         <SectionTitle title="Courses" count={courses.length} actionHref="/admin/courses/new" actionLabel="+ New" />
-        <p className="font-inputmono text-[10px] text-subtle mb-3">★ marks featured — max 2, appear first</p>
+        <p className="font-mono text-[10px] text-subtle mb-3">★ marks featured — max 2, appear first</p>
         <div className="flex flex-col gap-1.5">
           {courses.map((c) => (
             <Row
@@ -153,7 +153,7 @@ export default async function AdminDashboard() {
               onDelete={<DeleteButton action={deleteCourse.bind(null, c.slug)} label="Delete" />}
             />
           ))}
-          {courses.length === 0 && <p className="font-inputmono text-sm text-subtle">No courses yet.</p>}
+          {courses.length === 0 && <p className="font-mono text-sm text-subtle">No courses yet.</p>}
         </div>
       </section>
 

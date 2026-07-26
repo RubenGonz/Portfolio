@@ -8,9 +8,9 @@ interface Props {
 /** Pulsing "available" status badge — used in the header and the mobile sidebar. */
 export const AvailableBadge = ({ label, bordered = false, className = "" }: Props) => (
   <div
-    className={`flex items-center gap-1.5 ${bordered ? "border border-brand/30 px-3 py-1 rounded-full" : ""} ${className}`.trim()}
+    className={`flex items-center gap-2 ${bordered ? "border-2 border-brand px-3 py-1" : ""} ${className}`.trim()}
   >
-    <span className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse" />
-    <span className="font-inputmono text-[11px] text-brand tracking-widest uppercase">{label}</span>
+    <span className="w-2 h-2 bg-brand animate-pulse" />
+    <span className="font-mono text-[11px] text-brand tracking-widest uppercase">{label}</span>
   </div>
 );

@@ -21,7 +21,7 @@ function CurrentToggle({ id, current: initial }: { id: string; current: boolean 
       type="button"
       onClick={toggle}
       title={current ? "Unmark as current" : "Mark as current"}
-      className={`font-inputmono text-[10px] tracking-widest uppercase border px-2 py-1 transition-colors cursor-pointer ${
+      className={`font-mono text-[10px] tracking-widest uppercase border px-2 py-1 transition-colors cursor-pointer ${
         current
           ? "border-brand/40 text-brand bg-brand/5"
           : "border-line/10 text-faint hover:text-subtle hover:border-line/20"
@@ -66,20 +66,20 @@ export function TimelineList({ entries }: { entries: TimelineEntry[] }) {
           onDragStart={() => onDragStart(index)}
           onDragOver={(e) => onDragOver(e, index)}
           onDrop={onDrop}
-          className="flex items-center justify-between border border-line/10 bg-surface px-5 py-3 cursor-grab active:cursor-grabbing active:opacity-60 transition-opacity select-none"
+          className="flex items-center justify-between border-2 border-line/20 bg-surface px-5 py-3 cursor-grab active:cursor-grabbing active:opacity-60 transition-opacity select-none"
         >
           <div className="flex items-center gap-3">
             <span className="text-subtle text-xs">⠿</span>
             <div>
-              <p className="font-inputmono text-sm text-fg">{entry.title}</p>
-              <p className="font-inputmono text-[10px] text-subtle">{entry.year}</p>
+              <p className="font-mono text-sm text-fg">{entry.title}</p>
+              <p className="font-mono text-[10px] text-subtle">{entry.year}</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
             <CurrentToggle id={entry.id} current={entry.current} />
             <Link
               href={`/admin/timeline/${entry.id}/edit`}
-              className="font-inputmono text-[11px] tracking-widest uppercase text-subtle hover:text-fg transition-colors cursor-pointer"
+              className="font-mono text-[11px] tracking-widest uppercase text-subtle hover:text-fg transition-colors cursor-pointer"
             >
               Edit
             </Link>
@@ -88,7 +88,7 @@ export function TimelineList({ entries }: { entries: TimelineEntry[] }) {
         </div>
       ))}
       {items.length === 0 && (
-        <p className="font-inputmono text-sm text-subtle">No entries yet.</p>
+        <p className="font-mono text-sm text-subtle">No entries yet.</p>
       )}
     </div>
   );

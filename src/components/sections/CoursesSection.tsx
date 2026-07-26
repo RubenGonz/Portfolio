@@ -32,7 +32,7 @@ export const CoursesSection = async () => {
           <div className="mt-6">
             <Link
               href="/courses"
-              className="font-inputmono text-[11px] tracking-widest uppercase text-subtle
+              className="font-mono text-[11px] tracking-widest uppercase text-subtle
                 hover:text-brand transition-colors duration-150 inline-flex items-center gap-2"
             >
               {t("viewMore", { count: remaining })}

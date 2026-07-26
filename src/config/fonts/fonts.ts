@@ -1,17 +1,17 @@
-import localFont from "next/font/local";
+import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 
-export const inputMono = localFont({
-  src: [
-    { path: "./InputMono/InputMono Regular.otf", weight: "400", style: "normal" },
-  ],
-  variable: "--font-input-mono",
+/* Display face — geometric grotesk, used uppercase for all headings/CTAs */
+export const displayFont = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-sg",
   display: "swap",
 });
 
-export const n27 = localFont({
-  src: [
-    { path: "./N27/N27-Bolditalic.ttf", weight: "700", style: "italic" },
-  ],
-  variable: "--font-n27",
+/* Mono face — labels, body copy, data */
+export const monoFont = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-jbm",
   display: "swap",
 });

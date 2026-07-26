@@ -3,7 +3,7 @@ import { DotGrid } from "./DotGrid";
 
 /** Shared action (link/button) styling for error pages. */
 export const errorActionClass =
-  "font-inputmono text-sm text-muted hover:text-fg transition-colors border border-line/10 hover:border-line/20 px-5 py-2.5 cursor-pointer";
+  "font-mono text-sm text-muted hover:text-fg transition-colors border border-line/10 hover:border-line/20 px-5 py-2.5 cursor-pointer";
 
 /**
  * Full-screen chrome shared by every status/error page (404, 500, 401…):
@@ -45,7 +45,7 @@ export function ErrorScreen({
         aria-hidden="true"
       >
         <span
-          className="font-n27 font-bold italic"
+          className="font-display font-bold uppercase"
           style={{
             fontSize: "clamp(280px, 50vw, 520px)",
             lineHeight: 1,
@@ -60,11 +60,11 @@ export function ErrorScreen({
 
       {/* Content */}
       <div className="relative z-10 flex flex-col items-center">
-        <span className="font-n27 font-bold italic text-[clamp(5rem,18vw,10rem)] leading-none bg-linear-to-br from-brand-sec to-brand bg-clip-text text-transparent select-none">
+        <span className="font-display font-bold uppercase text-[clamp(5rem,18vw,10rem)] leading-none bg-linear-to-br from-brand-sec to-brand bg-clip-text text-transparent select-none">
           {code}
         </span>
-        <h1 className="font-inputmono text-lg text-fg mt-3 mb-2">{heading}</h1>
-        <p className="font-inputmono text-sm text-muted max-w-sm mb-8">{body}</p>
+        <h1 className="font-mono text-lg text-fg mt-3 mb-2">{heading}</h1>
+        <p className="font-mono text-sm text-muted max-w-sm mb-8">{body}</p>
         {children}
       </div>
     </div>

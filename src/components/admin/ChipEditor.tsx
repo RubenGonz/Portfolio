@@ -35,7 +35,7 @@ export function ChipEditor({ label, name, defaultValue = [], hint }: ChipEditorP
 
   return (
     <div className="flex flex-col gap-1.5">
-      <span className="font-inputmono text-[11px] tracking-widest uppercase text-subtle">{label}</span>
+      <span className="font-mono text-[11px] tracking-widest uppercase text-subtle">{label}</span>
 
       {/* Hidden input carries the value for the server action */}
       <input type="hidden" name={name} value={chips.join("\n")} />
@@ -48,8 +48,7 @@ export function ChipEditor({ label, name, defaultValue = [], hint }: ChipEditorP
         onKeyDown={onKeyDown}
         onBlur={add}
         placeholder="Type and press Enter…"
-        className="font-inputmono text-sm bg-surface border border-line/10 px-3 py-2
-          text-fg focus:border-brand/50 focus:outline-none transition-colors"
+        className="field-input"
       />
 
       {chips.length > 0 && (
@@ -57,7 +56,7 @@ export function ChipEditor({ label, name, defaultValue = [], hint }: ChipEditorP
           {chips.map((chip, i) => (
             <span
               key={i}
-              className="flex items-center gap-1.5 font-inputmono text-xs bg-line/6 border border-line/10 px-2.5 py-1 text-fg"
+              className="flex items-center gap-1.5 font-mono text-xs bg-line/6 border-2 border-line/20 px-2.5 py-1 text-fg"
             >
               {chip}
               <button
@@ -73,7 +72,7 @@ export function ChipEditor({ label, name, defaultValue = [], hint }: ChipEditorP
         </div>
       )}
 
-      {hint && <span className="font-inputmono text-[10px] text-subtle/60">{hint}</span>}
+      {hint && <span className="font-mono text-[11px] text-subtle">{hint}</span>}
     </div>
   );
 }

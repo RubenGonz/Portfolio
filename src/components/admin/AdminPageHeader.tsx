@@ -10,10 +10,10 @@ export function AdminPageHeader({ title, backHref = "/admin", backLabel }: Admin
   const label = backLabel ?? (backHref === "/admin" ? "← Admin" : `← ${backHref.split("/").pop()?.replace(/-/g, " ") ?? "Back"}`);
   return (
     <div className="mb-8">
-      <Link href={backHref} className="font-inputmono text-[11px] text-subtle hover:text-fg transition-colors capitalize">
+      <Link href={backHref} className="font-mono text-[11px] text-subtle hover:text-fg transition-colors capitalize">
         {label}
       </Link>
-      <h1 className="font-n27 font-bold italic text-2xl text-fg mt-2">{title}</h1>
+      <h1 className="font-display font-bold uppercase text-2xl text-fg mt-2">{title}</h1>
     </div>
   );
 }
